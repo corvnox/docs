@@ -33,7 +33,7 @@ render/
 │   │   ├── src/{lib.rs,traits.rs,fontdb.rs,fallback.rs,shaping.rs,cache.rs,metrics.rs}
 │   │   ├── src/backends/{mod.rs,rustybuzz.rs,swash.rs,fontdue.rs,ab_glyph.rs}
 │   │   └── tests/{fallback.rs,ligatures.rs,emoji_color.rs,metrics.rs}
-│   └── render-gpu/          # wgpu backend; feature-gated heavy deps
+│   └── gpu/          # wgpu backend; feature-gated heavy deps
 │       ├── Cargo.toml
 │       ├── src/{lib.rs,device.rs,surface.rs,atlas.rs,instances.rs,present.rs}
 │       ├── src/pipelines/{mod.rs,bg.rs,glyph.rs,decoration.rs,image.rs,cursor.rs}
@@ -54,7 +54,7 @@ render/
 - El renderer nunca muta la pantalla ni sostiene locks del kernel durante trabajo GPU; sin ventana/winit/SO ni dependencia de sesión acá (las apps poseen ventanas).
 - El renderer software es obligatorio y completo para celdas/efectos/imágenes; el backend GPU es opcional/reemplazable.
 - El motor de texto no decide anchos de celda; shapea/rasteriza clusters y mapea glifos a celdas sin romper selección/copia.
-- Dependencias pesadas (`wgpu` y ventanas) viven solo en `corvnox-render-gpu`/apps; render core queda liviano.
+- Dependencias pesadas (`wgpu` y ventanas) viven solo en `gpu`/apps; render core queda liviano.
 
 ## Manual de construcción
 

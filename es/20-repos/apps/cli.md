@@ -52,5 +52,5 @@ cli/
 ## Detalle de comandos y tooling
 
 - **Comandos (binario sugerido `corvnox`):** `replay [--snapshot|--screenshot]`, `parse`, `session list|send|read|watch|spawn`, `theme import|export|check`, `plugin new|build|test|lint`, `doctor`, `bench`, `conformance`, `terminfo export|install`, `config validate|explain`. Global `--json` (esquema estable), `--socket PATH`, `--no-color`, exit codes significativos.
-- **Conformidad/bench:** runners wrapper para vttest, esctest2, tack/terminfo, ncurses-demo, notcurses-demo, matriz PTY de apps reales, vtebench/termbench y arranque `hyperfine`; los drivers QEMU/serial viven en scripts de `corvnox-app-console`.
+- **Conformidad/bench:** runners wrapper para vttest, esctest2, tack/terminfo, ncurses-demo, notcurses-demo, matriz PTY de apps reales, vtebench/termbench y arranque `hyperfine`; los drivers QEMU/serial viven en scripts de `console`.
 - **Doctor:** chequea disponibilidad `TERM`/terminfo, fuentes/fontconfig/fallback, backend de plataforma (Wayland/X11/macOS/Windows/KMS), adaptador/driver GPU/fallback software, IME/input, validez de config, permisos de socket, estado de shell-integration, locale/UTF-8 y capacidades de imagen/media; cada falla incluye remediación.

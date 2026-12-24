@@ -4,7 +4,7 @@ Each phase ends with a usable deliverable and a gate; do not start the next phas
 
 ## Local status (2026-12-24)
 
-Local staging has Phase 1/2 repos and docs in progress; Phase 0 ADRs/CI scaffolding is not complete. Kernel golden and property tests pass (27 test files, 114 tests); fuzz, external conformance baselines, the real-app PTY matrix and benchmarks are pending.
+Local staging has Phase 1/2 repos and docs in progress; Phase 0 ADRs/CI scaffolding is not complete. Kernel golden and property tests pass (27 test files, 114 tests); the PTY matrix passes (`/bin/sh`, `less`, `vim`, `tmux`; `htop`/`fzf`/`dialog` tests added), deterministic fuzz smoke and benchmark baselines are in place, and `cargo-fuzz` targets compile; libFuzzer runs, external conformance baselines and remaining apps are pending.
 
 ## Phase 0 — Decisions and scaffolding
 
@@ -21,7 +21,7 @@ Local staging has Phase 1/2 repos and docs in progress; Phase 0 ADRs/CI scaffold
 
 ## Phase 2 — Desktop terminal MVP (weeks 4-10)
 
-- `platform` (Unix first; replay/pty + termios/signals/SIGWINCH), `render` (contract + software + text engine), `render-gpu` (wgpu), `session` (direct mode, tabs/splits), `config`, `app-window` (Linux X11/Wayland).
+- `platform` (Unix first; replay/pty + termios/signals/SIGWINCH), `render` (contract + software + text engine), `gpu` (wgpu), `session` (direct mode, tabs/splits), `config`, `window` (Linux X11/Wayland).
 - Title bar modes (native/hidden/tabs/custom) and config hot reload; copy/paste; mouse; themes; terminfo install helper; truecolor.
 - **Gate:** daily-drivable on Linux; restart/termios restore; startup/latency/memory/frame budgets measured; theme imports; no core dependency violations.
 
@@ -50,7 +50,7 @@ Local staging has Phase 1/2 repos and docs in progress; Phase 0 ADRs/CI scaffold
 
 ## Phase 7 — Console, cross-platform, ecosystem (continuous)
 
-- `app-console` (KMS/DRM + software + evdev/XKB; installer/recovery/serial; QEMU tests), macOS/Windows platform + native chrome/IME, `app-web`, release engineering, registry/marketplace governance when ready.
+- `console` (KMS/DRM + software + evdev/XKB; installer/recovery/serial; QEMU tests), macOS/Windows platform + native chrome/IME, `web`, release engineering, registry/marketplace governance when ready.
 - **Gate:** VM boot/installer/serial evidence, macOS/Windows smoke tests, signed reproductions/SBOM, published conformance/benchmark reports.
 
 ## Ongoing non-goals

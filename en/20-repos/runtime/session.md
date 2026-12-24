@@ -1,6 +1,6 @@
 # session
 
-**Layer:** Runtime/session server · **Depends on:** types, kernel, platform, config, graphics descriptors · **Consumed by:** app-window, app-console, app-web, cli.
+**Layer:** Runtime/session server · **Depends on:** types, kernel, platform, config, graphics descriptors · **Consumed by:** window, console, web, cli.
 
 **Code layout:** [RFMT](../../40-standards/05-code-structure.md).
 

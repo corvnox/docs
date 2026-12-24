@@ -2,7 +2,7 @@
 
 ## Repository ownership and dependency policy
 
-- Naming rule: repos live in the `corvnox` org with short names (`kernel`, `input`, `cli`, `render`, `platform`, `session`, `libs`, `docs`; future `types`, `text`, `vt`, ...), never `corvnox-*`. Crate directories under `crates/` also omit the prefix; single-crate repos keep `Cargo.toml` + `src/` at root. `corvnox-*` is reserved for Cargo package names and imports.
+- Naming rule: repos live in the `corvnox` org with single-word names (`kernel`, `input`, `cli`, `render`, `platform`, `session`, `libs`, `docs`; future `types`, `text`, `vt`, `window`, `console`, `web`, `gpu`, ...), never `corvnox-*`, `app-*` or `*-gpu` compounds. Crate directories under `crates/` also omit the prefix; single-crate repos keep `Cargo.toml` + `src/` at root. `corvnox-*` is reserved for Cargo package names and imports.
 - Each repo has a named owner/CODEOWNERS. `docs` (meta) owns docs, ADR process, templates and reusable CI. Changes to a repo's public dependency edges or layer require an ADR.
 - Dependency direction and `unsafe` confinement are enforced in CI, not by convention alone. Adding a new repo requires: purpose, layer, owner, README with manual, CI calling org workflow, license/notice, dependency list.
 - Shared CI/reusable workflows live in `docs` (meta); each repo's workflow calls them and pins actions by commit SHA.
@@ -20,7 +20,7 @@
 ## Versioning and releases
 
 - Public library crates follow SemVer; host plugins use API version N/N-1; wire/IPC schemas and plugin manifests carry explicit versions; config schema has migrations.
-- Releases: nightly/rolling for apps (`app-window`, `app-console`, `app-web`, `cli`), stable semver for libraries/crates/plugins; tags `vX.Y.Z`; release notes with changes, known issues, security section, conformance/benchmark summary and feature/platform matrix.
+- Releases: nightly/rolling for apps (`window`, `console`, `web`, `cli`), stable semver for libraries/crates/plugins; tags `vX.Y.Z`; release notes with changes, known issues, security section, conformance/benchmark summary and feature/platform matrix.
 - Artifacts: checksums, signatures, SBOM, reproducible build instructions, NOTICE/license files; never publish unsigned binaries without checksums.
 - Breaking changes: deprecation window at least one minor release; ADR/upgrade notes; compatibility tests for old plugin binaries/config files.
 - Security: private disclosure contact in `SECURITY.md`, 90-day coordinated disclosure target, advisories + backports for supported releases, credit; security fixes do not wait for feature trains.

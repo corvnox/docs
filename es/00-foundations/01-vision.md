@@ -14,7 +14,7 @@ Las terminales actuales obligan a elegir: las rápidas no son extensibles; las e
 3. **Extensibilidad por capacidades.** Primero packs declarativos, luego scripting confiable, después plugins WebAssembly aislados y al final helpers nativos fuera de proceso. Sin autoridad ambiental ni ABI nativa de terceros.
 4. **Plano de media enchufable.** Imágenes, animación y eventual video/audio usan una abstracción de superficie con fallbacks de transporte (Kitty, Sixel, iTerm2, celdas Unicode) y cuotas explícitas.
 5. **Chrome configurable por archivo.** Barra de título nativa, personalizada u oculta; pestañas como barra de título; transparencia, blur, acrylic/Mica/vibrancia según SO cuando exista; fallbacks accesibles cuando no.
-6. **La consola básica es un producto.** `corvnox-app-console` usa el mismo kernel sobre KMS/DRM con renderizador software, útil en instaladores, recuperación y consolas seriales.
+6. **La consola básica es un producto.** `console` usa el mismo kernel sobre KMS/DRM con renderizador software, útil en instaladores, recuperación y consolas seriales.
 7. **Seguridad y velocidad por defecto.** Los protocolos modernos son opt-in, los payloads tienen límites, clipboard/enlaces/gráficos tienen políticas; los presupuestos de rendimiento se controlan en CI.
 
 ## Pilares de producto

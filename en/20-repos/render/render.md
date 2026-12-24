@@ -33,7 +33,7 @@ render/
 │   │   ├── src/{lib.rs,traits.rs,fontdb.rs,fallback.rs,shaping.rs,cache.rs,metrics.rs}
 │   │   ├── src/backends/{mod.rs,rustybuzz.rs,swash.rs,fontdue.rs,ab_glyph.rs}
 │   │   └── tests/{fallback.rs,ligatures.rs,emoji_color.rs,metrics.rs}
-│   └── render-gpu/          # wgpu backend; feature-gated heavy deps
+│   └── gpu/          # wgpu backend; feature-gated heavy deps
 │       ├── Cargo.toml
 │       ├── src/{lib.rs,device.rs,surface.rs,atlas.rs,instances.rs,present.rs}
 │       ├── src/pipelines/{mod.rs,bg.rs,glyph.rs,decoration.rs,image.rs,cursor.rs}
@@ -54,7 +54,7 @@ render/
 - Renderer never mutates screen or holds kernel locks during GPU work; no window/winit/OS or session dependency here (apps own windows).
 - Software renderer is mandatory and feature-complete for cells/effects/images; GPU backend is optional/replaceable.
 - Text engine does not decide cell widths; it shapes/rasterizes clusters and maps glyphs back to cells without breaking selection/copy.
-- Heavy deps (`wgpu` and windowing) live only in `corvnox-render-gpu`/apps; core render stays light.
+- Heavy deps (`wgpu` and windowing) live only in `gpu`/apps; core render stays light.
 
 ## Construction manual
 

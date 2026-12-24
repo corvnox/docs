@@ -5,7 +5,7 @@ Corvnox Terminal está separada por capas para que cada frontera tenga dueño, c
 
 ## Nombres
 
-- Los repositorios viven en la organización `corvnox` y usan **nombres cortos sin el prefijo de la organización**: `docs`, `libs`, `kernel`, `input`, `cli`, `render`, `platform`, `session` (y futuros repos `types`, `text`, `vt`, ...). Nunca se nombra un repo `corvnox-*`.
+- Los repositorios viven en la organización `corvnox` y usan **nombres de una sola palabra sin el prefijo de la organización ni compuestos con guion**: `docs`, `libs`, `kernel`, `input`, `cli`, `render`, `platform`, `session` (y futuros repos `types`, `text`, `vt`, `window`, `console`, `web`, `gpu`, ...). Nunca se nombra un repo `corvnox-*`, `app-*` ni `*-gpu`.
 - Un repo de un solo crate mantiene `Cargo.toml`, `src/` y `tests/` en la raíz. Un workspace multi-crate usa directorios cortos (`crates/<name>` o `<name>/` en la raíz del workspace, como `types/`, `text/`, `vt/` en el workspace temporal `libs`); los directorios de crates nunca llevan `corvnox-`.
 - `libs` sigue siendo un workspace temporal por ahora; a largo plazo cada librería será su propio repo con su `src/` en la raíz.
 - `corvnox-*` queda reservado para nombres de paquetes Cargo e imports (`corvnox-kernel`, `corvnox_pty`) salvo decisión separada de renombrar paquetes; directorios y repositorios nunca lo usan.
@@ -35,7 +35,7 @@ Corvnox Terminal está separada por capas para que cada frontera tenga dueño, c
 | [core](core/00-index.md) | [types](core/types.md) · [text](core/text.md) · [vt](core/vt.md) · [input](core/input.md) · [kernel](core/kernel.md) |
 | [render](render/00-index.md) | [render](render/render.md) · [graphics](render/graphics.md) · [media](render/media.md) |
 | [runtime](runtime/00-index.md) | [config](runtime/config.md) · [session](runtime/session.md) · [extensions](runtime/extensions.md) |
-| [apps](apps/00-index.md) | [app-window](apps/app-window.md) · [app-console](apps/app-console.md) · [app-web](apps/app-web.md) · [cli](apps/cli.md) |
+| [apps](apps/00-index.md) | [window](apps/window.md) · [console](apps/console.md) · [web](apps/web.md) · [cli](apps/cli.md) |
 
 ## Template común de manual (cada repo)
 
@@ -48,6 +48,6 @@ Corvnox Terminal está separada por capas para que cada frontera tenga dueño, c
 
 ## Orden de dependencias para construir (nombres de paquetes Cargo)
 
-`corvnox-types` → `corvnox-text` → `corvnox-vt` → `corvnox-kernel`; `corvnox-input` (solo types) → `corvnox-platform` / `corvnox-render` / `corvnox-graphics` → `corvnox-config` / `corvnox-session` / `corvnox-media` / `corvnox-extensions` → apps (`app-window`, `app-console`, `app-web`, `cli`). El meta `docs` es independiente (solo docs/CI).
+`corvnox-types` → `corvnox-text` → `corvnox-vt` → `corvnox-kernel`; `corvnox-input` (solo types) → `corvnox-platform` / `corvnox-render` / `corvnox-graphics` → `corvnox-config` / `corvnox-session` / `corvnox-media` / `corvnox-extensions` → apps (`window`, `console`, `web`, `cli`). El meta `docs` es independiente (solo docs/CI).
 
 Las puertas de fase para cuándo cada repo pasa a ser no trivial están en [Roadmap](../10-architecture/05-roadmap.md). [English](../../en/20-repos/00-index.md).

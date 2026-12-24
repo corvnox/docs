@@ -14,7 +14,7 @@ Existing terminals force trade-offs: fast ones lack extensibility; extensible on
 3. **Capability-based extensibility.** Declarative packs first, trusted scripting second, sandboxed WebAssembly plugins third, out-of-process native helpers last. No ambient authority, no native third-party ABI.
 4. **Pluggable media plane.** Images, animation and eventual video/audio use one surface abstraction with protocol transport fallbacks (Kitty, Sixel, iTerm2, Unicode cells) and explicit quotas.
 5. **Config-driven chrome.** Native, custom or hidden title bar; tabs-as-titlebar; transparency, blur, acrylic/Mica/vibrancy per OS when supported; accessible fallbacks when not.
-6. **Console tier as a product.** `corvnox-app-console` runs the same kernel over KMS/DRM with a software renderer, usable in installers, recovery and serial environments.
+6. **Console tier as a product.** `console` runs the same kernel over KMS/DRM with a software renderer, usable in installers, recovery and serial environments.
 7. **Security and speed as defaults.** Modern protocols are opt-in, payloads are bounded, clipboard/links/graphics are policy-gated; performance budgets are gated in CI.
 
 ## Product pillars
