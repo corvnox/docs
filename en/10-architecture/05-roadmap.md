@@ -2,6 +2,10 @@
 
 Each phase ends with a usable deliverable and a gate; do not start the next phase's non-essential work early. Repos are listed in `20-repos/`.
 
+## Local status (2026-12-24)
+
+Local staging has Phase 1/2 repos and docs in progress; Phase 0 ADRs/CI scaffolding is not complete. Kernel golden and property tests pass (27 test files, 114 tests); fuzz, external conformance baselines, the real-app PTY matrix and benchmarks are pending.
+
 ## Phase 0 — Decisions and scaffolding
 
 - Write ADRs: license, repo layout, parser choice (`vte` + `libghostty-vt` oracle), renderer stack, config format, plugin runtime.
@@ -11,7 +15,7 @@ Each phase ends with a usable deliverable and a gate; do not start the next phas
 
 ## Phase 1 — Kernel without a window (weeks 1-4)
 
-- `corvnox-types`, `corvnox-vt`, `corvnox-kernel`, `corvnox-cli` (replay/snapshot headless).
+- `corvnox-types`, `corvnox-text`, `corvnox-vt`, `corvnox-input`, `corvnox-kernel`, `corvnox-cli` (replay/snapshot headless).
 - Parser/sequence coverage, screen semantics, SGR/colors, Unicode width/grapheme, resize/reflow, input encoding (legacy + Kitty + mouse/paste/focus), OSC 7/8/52(policy)/133/9;4.
 - **Gate:** golden corpus (chunk split at every byte), fuzz clean, vttest/esctest2/tack baseline, real app PTY tests (vim, less, htop, fzf, dialog, tmux), headless benchmarks published.
 

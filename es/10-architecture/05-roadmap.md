@@ -2,6 +2,10 @@
 
 Cada fase termina con un entregable usable y una puerta; no adelantar trabajo no esencial de la fase siguiente. Los repos están en `20-repos/`.
 
+## Estado local (2026-12-24)
+
+El staging local tiene repos de Fase 1/2 y docs en progreso; los ADRs/andamiaje CI de Fase 0 no están completos. Los tests golden y de propiedades del kernel pasan (27 archivos de test, 114 tests); fuzz, baselines de conformidad externos, la matriz PTY de apps reales y benchmarks están pendientes.
+
 ## Fase 0 — Decisiones y andamiaje
 
 - Escribir ADRs: licencia, layout de repos, parser (`vte` + oráculo `libghostty-vt`), stack de render, formato de config, runtime de plugins.
@@ -11,7 +15,7 @@ Cada fase termina con un entregable usable y una puerta; no adelantar trabajo no
 
 ## Fase 1 — Kernel sin ventana (semanas 1-4)
 
-- `corvnox-types`, `corvnox-vt`, `corvnox-kernel`, `corvnox-cli` (replay/snapshot headless).
+- `corvnox-types`, `corvnox-text`, `corvnox-vt`, `corvnox-input`, `corvnox-kernel`, `corvnox-cli` (replay/snapshot headless).
 - Cobertura de parser/secuencias, semántica de pantalla, SGR/colores, ancho/grafemas Unicode, resize/reflow, codificación de entrada (legado + Kitty + mouse/pegado/foco), OSC 7/8/52(política)/133/9;4.
 - **Puerta:** corpus golden (corte en cada byte), fuzz limpio, baseline vttest/esctest2/tack, tests PTY con apps reales (vim, less, htop, fzf, dialog, tmux), benchmarks headless publicados.
 

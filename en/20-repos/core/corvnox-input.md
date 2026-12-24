@@ -23,7 +23,8 @@ corvnox-input/
 │   ├── paste.rs             # 1 MiB cap + bracketed paste markers
 │   ├── focus.rs             # ?1004 in/out events
 │   └── ime.rs               # committed UTF-8 text only
-├── tests/{keyboard_legacy.rs,keyboard_kitty.rs,mouse.rs,paste_focus_ime.rs}
+├── tests/{keyboard_kitty.rs,keyboard_kitty_codes.rs,keyboard_kitty_edges.rs,keyboard_legacy.rs,
+│          keyboard_legacy_edges.rs,keyboard_modify.rs,mouse.rs,mouse_precedence.rs,paste_focus_ime.rs}
 └── docs/{README.md,en/,es/}
 ```
 

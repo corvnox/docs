@@ -45,7 +45,7 @@ corvnox-app-window/
 - Only repo with desktop windowing/native chrome pieces; terminal logic stays in kernel/session/render; config parsing in config; OS chrome helpers may use platform crates.
 - Window chrome modes and transparency are resolved per OS capability with safe native fallback; never trap user in unmovable window; accessibility tree for tabs/controls.
 - Startup/latency/render must not block on config/fonts/plugins; hot reload applies live and keeps last good; no arbitrary plugin native UI.
-- No terminal protocol code here; key events go through kernel input encoder via session.
+- No terminal protocol code here; key events go through `corvnox-input` encoder via session.
 
 ## Construction manual
 

@@ -4,8 +4,8 @@ Estas reglas aplican a cada repositorio, PR y ADR. Romper una exige un ADR expl�
 
 ## Arquitectura
 
-1. **Kernel confiable mínimo.** `corvnox-kernel` depende solo de `corvnox-types` y `corvnox-vt` (más `corvnox-input` opcional dentro del mismo repo). Sin SO, filesystem, red, GPU, ventanas, runtime async, runtime de plugins ni reloj. Sin `unsafe`.
-2. **Dependencias en una dirección.** `types → vt → kernel → protocol/render/session → adapters → hosts`. El núcleo nunca importa renderer, plataforma ni apps. CI verifica `cargo tree`/bans.
+1. **Kernel confiable mínimo.** `corvnox-kernel` depende solo de `corvnox-types`, `corvnox-text` y `corvnox-vt`; la codificación de entrada vive en el repo separado `corvnox-input`. Sin SO, filesystem, red, GPU, ventanas, runtime async, runtime de plugins ni reloj. Sin `unsafe`.
+2. **Dependencias en una dirección.** `types → text → vt → kernel → protocol/render/session → adapters → hosts`; `input` depende de `types` y lo componen hosts/session. El núcleo nunca importa renderer, plataforma ni apps. CI verifica `cargo tree`/bans.
 3. **Snapshot de entrada, daño de salida.** Los renderizadores consumen snapshot inmutable + damage y nunca mutan ni bloquean el kernel mientras dibujan.
 4. **Adaptadores detrás de traits.** PTY, ventana, GPU, clipboard, fuentes, notificaciones, media y plugins son reemplazables; los tests usan implementaciones replay/null/software.
 5. **Headless primero.** Parser, pantalla, codificación de entrada, config, políticas y eventos de plugins deben poder probarse sin PTY, GPU ni ventana.

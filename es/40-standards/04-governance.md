@@ -46,7 +46,7 @@
 ## Gobernanza de documentación y checklist de repo nuevo
 
 - Las reglas de navegación de docs viven en [docs/README.md](../../README.md): el README raíz y [docs/README.md](../../README.md) enlazan solo a subíndices de sección, cada subíndice enlaza todos los docs de su área, los índices de grupo enlazan cada manual de repo y ningún doc queda huérfano.
-- `scripts/check-docs.py` (en `corvnox`) corre en CI y hace cumplir esas reglas (<=100 líneas, paridad EN/ES, links locales, cobertura de índices, sin archivos sueltos). Agregar/renombrar/quitar un doc actualiza el subíndice correspondiente en el mismo PR.
+- `scripts/check-docs.py` (planificado en `corvnox`) correrá en CI y hará cumplir esas reglas (<=100 líneas, paridad EN/ES, links locales, cobertura de índices, sin archivos sueltos). Agregar/renombrar/quitar un doc actualiza el subíndice correspondiente en el mismo PR.
 - Checklist de repositorio nuevo: propósito/capa/owner en governance/repos.md, README siguiendo el template del manual, árbol estructural (sin archivos cajón de sastre), workspace `Cargo.toml` + deps fijadas, LICENSE/NOTICE + cabeceras SPDX (ADR-0003: código GPL-3.0-or-later, docs CC BY-SA 4.0), `deny.toml`, `.github/workflows/ci.yml` llamando al workflow compartido fijado por SHA, CODEOWNERS, branch protection con checks obligatorios, tests/fuzz smoke iniciales y docs.
 - ADRs obligatorios antes/en fase 0: ADR-0001 límites repo/workspace; ADR-0002 parser/engine (`vte`/`libghostty-vt`/propio); ADR-0003 licencia; ADR-0004 stack renderer/GPU; ADR-0005 formatos config/hot reload; ADR-0006 runtime/capacidades de plugins; ADR-0007 alcance IPC/agentes; ADR-0008 alcance media/video; ADR-0009 orden plataformas/consola; ADR-0010 defaults de seguridad.
 

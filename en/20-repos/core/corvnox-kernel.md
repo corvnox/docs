@@ -1,8 +1,10 @@
 # corvnox-kernel
 
-**Layer:** Minimal trusted terminal kernel · **Depends on:** `corvnox-types`, `corvnox-vt` · **Consumed by:** render, session/daemon, cli, web core; graphics consumes raw payloads/descriptors routed by session via `types` events.
+**Layer:** Minimal trusted terminal kernel · **Depends on:** `corvnox-types`, `corvnox-text`, `corvnox-vt` · **Consumed by:** render, session/daemon, cli, web core; graphics consumes raw payloads/descriptors routed by session via `types` events.
 
 **Code layout:** [RFMT](../../40-standards/05-code-structure.md).
+
+Current local staging is a single root crate (`Cargo.toml`, `src/`, `tests/`); the tree below is the target workspace split.
 
 ## Structural tree
 
@@ -17,7 +19,7 @@ corvnox-kernel/
 ├── .github/workflows/ci.yml
 ├── crates/
 │   ├── corvnox-kernel/              # minimal trusted core; no I/O, no unsafe
-│   │   ├── Cargo.toml               # deps: corvnox-types, corvnox-vt only
+│   │   ├── Cargo.toml               # deps: corvnox-types, corvnox-text, corvnox-vt only
 │   │   ├── src/
 │   │   │   ├── lib.rs               # #![forbid(unsafe_code)], #![no_std] + alloc
 │   │   │   ├── screen/{mod.rs,grid.rs,cell.rs,rows.rs,scrollback.rs,reflow.rs,cursor.rs,modes.rs,margins.rs}
@@ -59,7 +61,7 @@ corvnox-kernel/
 
 ## Quality gates
 
-- Golden transcripts, property tests (reflow/selection/damage/reset), fuzz clean, benches baseline, input key matrix vs kitty reference; no dependency outside types/vt.
+- Current local suite: 27 integration test files, 114 tests (`cargo test --workspace`); golden transcripts, property tests (reflow/damage/reset), fuzz clean, benches baseline, input key matrix vs kitty reference; no dependency outside types/text/vt.
 
 ## Implementation notes
 

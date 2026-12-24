@@ -4,7 +4,7 @@
 
 ## Anatomía de repositorio (mínima)
 
-```
+```text
 <repo>/
   Cargo.toml            # paquete único O workspace con members
   Cargo.lock            # commiteado (binarios/apps; librerías según política)

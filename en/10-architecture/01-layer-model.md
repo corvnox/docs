@@ -2,7 +2,7 @@
 
 ## Layers (top depends on bottom; never the reverse)
 
-```
+```text
 ┌────────────────────────────────────────────────────────────────────────────┐
 │ Hosts / apps      corvnox-app-window · app-console · app-web · cli          │
 ├────────────────────────────────────────────────────────────────────────────┤
@@ -13,10 +13,10 @@
 │                   render + render-gpu + text · graphics · media             │
 ├────────────────────────────────────────────────────────────────────────────┤
 │ Kernel            corvnox-kernel: screen/grid/modes/scrollback/reflow/      │
-│                   selection/marks/damage + input encoding (minimal core)    │
+│                   selection/marks/damage (minimal core; no input code)      │
 ├────────────────────────────────────────────────────────────────────────────┤
-│ Protocol/text     corvnox-vt: DFA parser, sequence codecs, UTF-8,           │
-│                   grapheme/width/bidi policy                                │
+│ Protocol/text     corvnox-text: UTF-8/width/cluster policy · corvnox-vt:    │
+│                   DFA parser and sequence codecs                            │
 ├────────────────────────────────────────────────────────────────────────────┤
 │ Primitives        corvnox-types: ids, geometry, colors, attrs, events, wire │
 └────────────────────────────────────────────────────────────────────────────┘
@@ -26,7 +26,7 @@
 
 **Output (PTY → pixels):** `PtyHandle::read` → bytes → UTF-8 decode → `corvnox-vt` parser DFA → sink/actions → `corvnox-kernel` protocol dispatch → screen mutations + events/replies + damage → session snapshot → renderer (`FrameInput`) → GPU or software surface.
 
-**Input (keys → PTY):** host key/mouse/IME events → `corvnox-kernel` input encoder (legacy, modifyOtherKeys, Kitty keyboard, mouse modes, paste wrapper) using an atomic `InputModes` snapshot → `PtyHandle::write`.
+**Input (keys → PTY):** host key/mouse/IME events → `corvnox-input` encoder (legacy, modifyOtherKeys, Kitty keyboard, mouse modes, paste wrapper) using an atomic `InputModes` snapshot → `PtyHandle::write`.
 
 **Graphics/media:** `corvnox-kernel` protocol handlers emit image payloads/descriptors/events (typed in `corvnox-types`) → session/host routes them to `corvnox-graphics`, which decodes in bounded workers and owns `ImageStore`/placements → renderer composites; `corvnox-media` adds a pluggable local media plane with protocol transport fallbacks.
 
@@ -34,7 +34,7 @@
 
 ## Trust boundary
 
-- **Trusted minimal core:** `types`, `vt`, `kernel`. It is deterministic, pure, `unsafe`-free and testable headless.
+- **Trusted minimal core:** `types`, `text`, `vt`, `kernel`; `input` is a separate trusted encoder library. All are deterministic, pure, `unsafe`-free and testable headless.
 - **Trusted adapters:** platform, render, graphics decoders, media, session, daemon, apps — trusted code, but still enforce quotas/policies for untrusted input.
 - **Untrusted inputs:** PTY bytes, image/media payloads, plugin code/messages, remote IPC clients, saved state, themes/config imports from third parties.
 - **Capability broker:** plugins and clients receive explicit capabilities; audio/video/network file access is denied by default.
@@ -42,23 +42,25 @@
 ## Repository graph (no cycles)
 
 ```text
-corvnox-types                         # no internal deps; every crate depends on it
-  ├── corvnox-vt                      # parser + text/Unicode policy
-  │     └── corvnox-kernel            # minimal core (screen/protocol/input); types + vt only
-  │            ├── corvnox-render     # contract/software/text + render-gpu (uses kernel read-only view)
-  │            └── corvnox-session    # crates: session, ipc, daemon, shell-integration
-  │                  ├── corvnox-config   # schema/themes; consumed by session/apps/cli
-  │                  └── corvnox-graphics # image protocols/store; media builds on it
-  │                        └── corvnox-media
+corvnox-types                         # base primitives; no internal deps
+  ├── corvnox-text                    # UTF-8 decode, width tables, cluster interning
+  │     └── corvnox-vt                # streaming parser; depends on text
+  │           └── corvnox-kernel      # minimal core; types + text + vt only
+  │                  ├── corvnox-render     # contract/software + render-gpu (read-only kernel view)
+  │                  └── corvnox-session    # session/ipc/daemon/shell integration
+  │                        ├── corvnox-config   # schema/themes; consumed by session/apps/cli
+  │                        └── corvnox-graphics # image protocols/store; media builds on it
+  │                              └── corvnox-media
+  ├── corvnox-input                   # deterministic input encoder; types only
   ├── corvnox-platform                # pty/unix/windows/macos/replay; implements PTY traits
   ├── corvnox-extensions              # plugin api/host/sdk; ffi uses public kernel/session APIs
   └── top hosts: corvnox-app-window · corvnox-app-console · corvnox-app-web · corvnox-cli
-        (compose types/vt/kernel/render/session/config/platform/ipc/extensions as needed)
+        (compose types/text/vt/kernel/input/render/session/config/platform/ipc/extensions as needed)
 ```
 
 ## Rules
 
-1. `corvnox-kernel` never depends on `render`, `platform`, `session`, `config`, `ipc`, plugins, async runtimes or clocks.
+1. `corvnox-kernel` never depends on `render`, `platform`, `session`, `config`, `ipc`, `input`, plugins, async runtimes or clocks.
 2. Renderer consumes `FrameInput` (read-only snapshot + damage); kernel never calls renderer.
 3. `corvnox-session` owns PTYs and screen instances; UI hosts are clients (in-process direct mode or daemon IPC).
 4. Protocol semantics stay out of the parser state machine: handlers live in kernel/protocol modules registered by dispatch table.

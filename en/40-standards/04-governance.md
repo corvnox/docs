@@ -46,7 +46,7 @@
 ## Documentation governance and new-repo checklist
 
 - Docs navigation rules live in [docs/README.md](../../README.md): the root README and [docs/README.md](../../README.md) link only to section subindexes, each subindex links every doc in its area, repo group indexes link every repo manual and no doc is orphaned.
-- `scripts/check-docs.py` (in `corvnox`) runs in CI and enforces those rules (<=100 lines, EN/ES parity, local links, index coverage, no stray files). Any doc add/rename/remove updates the relevant subindex in the same PR.
+- `scripts/check-docs.py` (planned in `corvnox`) will run in CI and enforce those rules (<=100 lines, EN/ES parity, local links, index coverage, no stray files). Any doc add/rename/remove updates the relevant subindex in the same PR.
 - New repository checklist: purpose/layer/owner in governance/repos.md, README following the manual template, structural tree (no dumping-ground files), `Cargo.toml` workspace + pinned deps, LICENSE/NOTICE + SPDX headers (ADR-0003: GPL-3.0-or-later code, CC BY-SA 4.0 docs), `deny.toml`, `.github/workflows/ci.yml` calling the shared workflow pinned by SHA, CODEOWNERS, branch protection with required checks, initial tests/fuzz smoke and docs.
 - Required ADRs to write before/at phase 0: ADR-0001 repo/workspace boundaries; ADR-0002 parser/engine (`vte`/`libghostty-vt`/own); ADR-0003 license; ADR-0004 renderer/GPU stack; ADR-0005 config formats/hot reload; ADR-0006 plugin runtime/capabilities; ADR-0007 IPC/agent scope; ADR-0008 media/video scope; ADR-0009 platform/console order; ADR-0010 security defaults.
 

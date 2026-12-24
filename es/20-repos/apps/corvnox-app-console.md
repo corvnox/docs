@@ -45,7 +45,7 @@ corvnox-app-console/
 
 - Usar unidad systemd/hook de init para tomar la VT; restaurar modo texto/teclado al salir/señal; manejar VT switch/pérdida de seat con gracia.
 - Renderizar tarjetas de prueba 80x25 y 120x40; probar fallback de fuentes para cajas/bloques/CJK básico.
-- Mantener pantallas de instalador en este repo usando primitivas de session/CLI; no duplicar parser/kernel.
+- Proveer widgets TUI agnósticos de CLI/GUI desde config/session/kernel. Mantener pantallas de instalador en este repo usando primitivas de session/CLI; no duplicar parser/kernel.
 - Validar con QEMU BIOS/UEFI + serial (`-nographic`, `console=ttyS0`), virtio-gpu/bochs, límites de memoria/COW, xauto/autoinstall cuando aplique.
 - Evitar suposiciones sobre proyectos sin mantenimiento (verificar estado de fbterm/kmscon); libdrm/libseat/libxkbcommon vía platform/FFI con feature-gate.
 

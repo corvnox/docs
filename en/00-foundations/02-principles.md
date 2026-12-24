@@ -4,8 +4,8 @@ These rules apply to every repository, PR and ADR. Breaking one requires an expl
 
 ## Architecture
 
-1. **Minimal trusted kernel.** `corvnox-kernel` depends only on `corvnox-types` and `corvnox-vt` (plus optional `corvnox-input` inside the same repo). No OS, filesystem, network, GPU, windowing, async runtime, plugin runtime or clock dependency. No `unsafe`.
-2. **One-way dependencies.** `types → vt → kernel → protocol/render/session → adapters → hosts`. Core never imports renderer, platform or app crates. CI checks `cargo tree`/bans.
+1. **Minimal trusted kernel.** `corvnox-kernel` depends only on `corvnox-types`, `corvnox-text` and `corvnox-vt`; input encoding lives in the separate `corvnox-input` repo. No OS, filesystem, network, GPU, windowing, async runtime, plugin runtime or clock dependency. No `unsafe`.
+2. **One-way dependencies.** `types → text → vt → kernel → protocol/render/session → adapters → hosts`; `input` depends on `types` and is composed by hosts/session. Core never imports renderer, platform or app crates. CI checks `cargo tree`/bans.
 3. **Snapshot in, damage out.** Renderers consume an immutable screen snapshot + damage and never mutate or lock the kernel while drawing.
 4. **Adapters behind traits.** PTY, window, GPU, clipboard, fonts, notifications, media and plugins are replaceable; tests use replay/null/software implementations.
 5. **Headless first.** Parser, screen, input encoding, config, policy and plugin events must be testable without a PTY, GPU or window.

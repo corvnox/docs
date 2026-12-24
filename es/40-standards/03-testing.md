@@ -31,7 +31,7 @@ La corrección en una terminal son miles de comportamientos pequeños. Los tests
 - Targets: `parser_feed`, `utf8_grapheme`, `osc_payload`, `dcs_sixel`, `apc_kitty`, `iterm_image`, `png_image`, `config_import`, `ipc_frame`, `plugin_host_call`, `shell_integration_value`, `media_container`.
 - Propiedades: equivalencia de cortes del parser; identidad/invariantes de reflow; damage incremental == full redraw; selección/copia wide/ZWJ/wrapped; invariantes de cuotas de imagen; tablas de encode/decode de entrada; sin pánico, tiempo/memoria acotados, sin dimensiones negativas/celdas huérfanas.
 - Fuzzing continuo (OSS-Fuzz o self-hosted) con ASan/UBSan en C/FFI; minimizar crashes y agregar tests de regresión.
-- Fuzz diferencial vs `vte`/`libghostty-vt`/pyte/xterm/kitty/Ghostty/VTE; mantener `conformance-deviations.md` para diferencias intencionales.
+- Fuzz diferencial vs `vte`/`libghostty-vt`/pyte/xterm/kitty/Ghostty/VTE; mantener el planificado `conformance-deviations.md` para diferencias intencionales.
 
 ## Tests de renderer y graphics
 

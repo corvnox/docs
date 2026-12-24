@@ -45,7 +45,7 @@ corvnox-app-window/
 - Único repo con ventana de escritorio/chrome nativo; la lógica de terminal queda en kernel/session/render; parseo de config en config; helpers de chrome del SO pueden usar crates de platform.
 - Los modos de chrome y transparencia se resuelven por capacidad de SO con fallback nativo seguro; nunca encerrar al usuario en ventana inamovible; árbol de accesibilidad para pestañas/controles.
 - Arranque/latencia/render no deben bloquearse por config/fuentes/plugins; hot reload aplica en vivo y conserva la última config buena; sin UI nativa arbitraria de plugins.
-- Sin código de protocolos de terminal acá; eventos de teclado pasan por el encoder de input del kernel vía session.
+- Sin código de protocolos de terminal acá; eventos de teclado pasan por el encoder de `corvnox-input` vía session.
 
 ## Manual de construcción
 

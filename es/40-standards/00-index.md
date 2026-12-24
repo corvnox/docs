@@ -6,4 +6,4 @@
 4. [Gobernanza](04-governance.md) — propiedad de repos, checks CI obligatorios, semver/releases, ADRs, contribuciones, divulgación de seguridad.
 5. [Estructura de código (RFMT)](05-code-structure.md) — Responsibility-First Modular Tree (Árbol Modular por Responsabilidad): layout normativo de `src/` (carpetas responsabilidad/subresponsabilidad/subsubresponsabilidad), umbrales de split, nombres, tests y checklist de review.
 
-Empezar por [Estructura de código](05-code-structure.md) al crear o refactorizar cualquier árbol `src/`. Referencias para la org: [Principios](../00-foundations/02-principles.md), [Roadmap](../10-architecture/05-roadmap.md).
+Empezar por [Estructura de código](05-code-structure.md) al crear o refactorizar cualquier árbol `src/`. Referencias para la org: [Principios](../00-foundations/02-principles.md), [Roadmap](../10-architecture/05-roadmap.md). [English](../../en/40-standards/00-index.md).

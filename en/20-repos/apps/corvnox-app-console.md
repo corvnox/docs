@@ -45,7 +45,7 @@ corvnox-app-console/
 
 - Use systemd unit/init hook to take the VT; restore text mode/keyboard on exit/signal; handle VT switch/seat loss gracefully.
 - Render 80x25 and 120x40 test cards; test fonts fallback for box drawing/blocks/CJK basics.
-- Provide CLI/GUI-agnostic TUI widgets from config/session/kernel? Keep installer screens in this repo using session/CLI primitives.
+- Provide CLI/GUI-agnostic TUI widgets from config/session/kernel. Keep installer screens in this repo using session/CLI primitives; do not duplicate parser/kernel.
 - Validate with QEMU BIOS/UEFI + serial (`-nographic`, `console=ttyS0`), virtio-gpu/bochs, low-memory/COW limits, xauto/autoinstall where applicable.
 - Avoid unmaintained assumptions (fbterm/kmscon status verify); libdrm/libseat/libxkbcommon via platform/FFI, feature-gated.
 

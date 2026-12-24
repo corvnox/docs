@@ -31,7 +31,7 @@ Correctness in a terminal is thousands of small behaviors. Tests are layered, au
 - Targets: `parser_feed`, `utf8_grapheme`, `osc_payload`, `dcs_sixel`, `apc_kitty`, `iterm_image`, `png_image`, `config_import`, `ipc_frame`, `plugin_host_call`, `shell_integration_value`, `media_container`.
 - Properties: parser split-equivalence; reflow identity/invariants; damage incremental == full redraw; selection/copy wide/ZWJ/wrapped; image quota invariants; input encode/decode tables; no panic, bounded time/memory, no negative dims/orphan cells.
 - Run continuous fuzzing (OSS-Fuzz or self-hosted) with ASan/UBSan on C/FFI; minimize crashes and add regression tests.
-- Differential fuzz vs `vte`/`libghostty-vt`/pyte/xterm/kitty/Ghostty/VTE; maintain `conformance-deviations.md` for intentional differences.
+- Differential fuzz vs `vte`/`libghostty-vt`/pyte/xterm/kitty/Ghostty/VTE; maintain planned `conformance-deviations.md` for intentional differences.
 
 ## Renderer and graphics tests
 
