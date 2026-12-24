@@ -1,5 +1,4 @@
-# app-console
-
+# console
 **Layer:** Bare-console / installer / recovery host · **Depends on:** types, kernel, render (software), session/ipc, config · **Consumed by:** live ISOs, installers, servers, recovery.
 
 **Code layout:** [RFMT](../../40-standards/05-code-structure.md).
@@ -7,7 +6,7 @@
 ## Structural tree
 
 ```text
-app-console/
+console/
 ├── Cargo.toml
 ├── Cargo.lock
 ├── rust-toolchain.toml

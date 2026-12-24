@@ -1,13 +1,12 @@
-# app-window
-
-**Layer:** Desktop GUI host · **Depends on:** types, render, render-gpu, session/ipc, config, platform · **Consumed by:** end users (Linux/macOS/Windows).
+# window
+**Layer:** Desktop GUI host · **Depends on:** types, render, gpu, session/ipc, config, platform · **Consumed by:** end users (Linux/macOS/Windows).
 
 **Code layout:** [RFMT](../../40-standards/05-code-structure.md).
 
 ## Structural tree
 
 ```text
-app-window/
+window/
 ├── Cargo.toml
 ├── Cargo.lock
 ├── rust-toolchain.toml
@@ -15,8 +14,8 @@ app-window/
 ├── LICENSE / NOTICE
 ├── deny.toml
 ├── .github/workflows/ci.yml
-├── crates/app-window/
-│   ├── Cargo.toml                   # winit + render/render-gpu + session/ipc + config + platform
+├── crates/window/
+│   ├── Cargo.toml                   # winit + render/gpu + session/ipc + config + platform
 │   ├── src/
 │   │   ├── main.rs
 │   │   ├── app/{mod.rs,state.rs,lifecycle.rs} # app state/lifecycle; wires adapters to core

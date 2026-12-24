@@ -4,7 +4,7 @@ Cada fase termina con un entregable usable y una puerta; no adelantar trabajo no
 
 ## Estado local (2026-12-24)
 
-El staging local tiene repos de Fase 1/2 y docs en progreso; los ADRs/andamiaje CI de Fase 0 no están completos. Los tests golden y de propiedades del kernel pasan (27 archivos de test, 114 tests); fuzz, baselines de conformidad externos, la matriz PTY de apps reales y benchmarks están pendientes.
+El staging local tiene repos de Fase 1/2 y docs en progreso; los ADRs/andamiaje CI de Fase 0 no están completos. Los tests golden y de propiedades del kernel pasan (27 archivos de test, 114 tests); la matriz PTY pasa (`/bin/sh`, `less`, `vim`, `tmux`; pruebas de `htop`/`fzf`/`dialog` agregadas), el fuzz smoke determinista y benchmarks base están listos, y los objetivos `cargo-fuzz` compilan; corridas libFuzzer, baselines de conformidad externos y apps restantes están pendientes.
 
 ## Fase 0 — Decisiones y andamiaje
 
@@ -21,7 +21,7 @@ El staging local tiene repos de Fase 1/2 y docs en progreso; los ADRs/andamiaje 
 
 ## Fase 2 — MVP terminal de escritorio (semanas 4-10)
 
-- `platform` (Unix primero; replay/pty + termios/señales/SIGWINCH), `render` (contrato + software + motor de texto), `render-gpu` (wgpu), `session` (modo directo, tabs/splits), `config`, `app-window` (Linux X11/Wayland).
+- `platform` (Unix primero; replay/pty + termios/señales/SIGWINCH), `render` (contrato + software + motor de texto), `gpu` (wgpu), `session` (modo directo, tabs/splits), `config`, `window` (Linux X11/Wayland).
 - Modos de barra de título (nativa/oculta/tabs/custom) y hot reload de config; copiar/pegar; mouse; temas; helper de terminfo; truecolor.
 - **Puerta:** usable a diario en Linux; restauración de termios/modos tras salir/crash; presupuestos de arranque/latencia/memoria/frame medidos; importación de temas; sin violaciones de dependencias.
 
@@ -50,7 +50,7 @@ El staging local tiene repos de Fase 1/2 y docs en progreso; los ADRs/andamiaje 
 
 ## Fase 7 — Consola, multiplataforma, ecosistema (continuo)
 
-- `app-console` (KMS/DRM + software + evdev/XKB; instalador/recuperación/serial; tests QEMU), plataforma macOS/Windows + chrome nativa/IME, `app-web`, ingeniería de release, gobernanza de registro/marketplace cuando esté listo.
+- `console` (KMS/DRM + software + evdev/XKB; instalador/recuperación/serial; tests QEMU), plataforma macOS/Windows + chrome nativa/IME, `web`, ingeniería de release, gobernanza de registro/marketplace cuando esté listo.
 - **Puerta:** evidencia VM boot/instalador/serial, smoke tests macOS/Windows, builds reproducibles firmadas/SBOM, reportes de conformidad/benchmarks publicados.
 
 ## No-objetivos permanentes

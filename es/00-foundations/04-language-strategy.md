@@ -23,7 +23,7 @@ Rechazado explícitamente: librerías dinámicas nativas de terceros cargadas en
 - JSON-RPC fuera de proceso cubre códecs nativos, SDKs del sistema y APIs GPU que WASM no alcanza, con aislamiento de crash. Las llamadas llevan capacidades explícitas; sandbox con primitivas del SO cuando se pueda (Landlock/seccomp, AppContainer, seatbelt); sin red por defecto.
 - La ABI C (`corvnox-ffi`) es la frontera estable de embebido: handles opacos, funciones/structs versionados, panic-safe `catch_unwind`, sin unwinding por FFI, header C probado con smoke test en C. Los bindings de lenguajes se generan o envuelven fuera del core.
 - Los scripts de integración de shell son nativos de shell (bash/zsh/fish/nushell/PowerShell); son assets saneados y fuzzeados, no lógica del núcleo.
-- El pegamento web/CSS/TS en `corvnox-app-web` es mínimo (build/loader/accesibilidad); la lógica de terminal sigue en Rust/WASM.
+- El pegamento web/CSS/TS en `web` es mínimo (build/loader/accesibilidad); la lógica de terminal sigue en Rust/WASM.
 - Cada función del host tiene esquema tipado, validación, cuotas, timeouts y chequeo de capacidades. La serialización es explícita y versionada (WIT/JSON); campos desconocidos tolerados según política; sin secretos en logs.
 - Sin `unsafe` fuera de `corvnox-platform`/`corvnox-ffi`; fronteras FFI probadas desde C y sanitizadas.
 - Los SDKs guest deben ser compatibles con la licencia del host (ver `03-licensing.md`); los plugins WASM declaran su licencia en el manifest.

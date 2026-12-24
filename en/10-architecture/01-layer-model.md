@@ -4,13 +4,13 @@
 
 ```text
 ┌────────────────────────────────────────────────────────────────────────────┐
-│ Hosts / apps      app-window · app-console · app-web · cli                 │
+│ Hosts / apps      window · console · web · cli                 │
 ├────────────────────────────────────────────────────────────────────────────┤
 │ Runtime           session (tabs/panes/daemon/shell) · config · ipc         │
 │ Extensions        plugins (API/host/SDK) · ffi                              │
 ├────────────────────────────────────────────────────────────────────────────┤
 │ Adapters          platform (pty/unix/windows/macos/serial)                  │
-│                   render + render-gpu + text · graphics · media             │
+│                   render + gpu + text · graphics · media             │
 ├────────────────────────────────────────────────────────────────────────────┤
 │ Kernel            kernel: screen/grid/modes/scrollback/reflow/             │
 │                   selection/marks/damage (minimal core; no input code)      │
@@ -49,7 +49,7 @@ types                                 # base primitives; no internal deps
   ├── text                            # UTF-8 decode, width tables, cluster interning
   │     └── vt                        # streaming parser; depends on text
   │           └── kernel              # minimal core; types + text + vt only
-  │                  ├── render       # contract/software + render-gpu (read-only kernel view)
+  │                  ├── render       # contract/software + gpu (read-only kernel view)
   │                  └── session      # session/ipc/daemon/shell integration
   │                        ├── config     # schema/themes; consumed by session/apps/cli
   │                        └── graphics   # image protocols/store; media builds on it
@@ -57,7 +57,7 @@ types                                 # base primitives; no internal deps
   ├── input                           # deterministic input encoder; types only
   ├── platform                        # pty/unix/windows/macos/replay; implements PTY traits
   ├── extensions                      # plugin api/host/sdk; ffi uses public kernel/session APIs
-  └── top hosts: app-window · app-console · app-web · cli
+  └── top hosts: window · console · web · cli
         (compose types/text/vt/kernel/input/render/session/config/platform/ipc/extensions as needed)
 ```
 

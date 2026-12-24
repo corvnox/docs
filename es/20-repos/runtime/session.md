@@ -1,6 +1,6 @@
 # session
 
-**Capa:** Runtime/servidor de sesiones · **Depende de:** types, kernel, platform, config, descriptores de graphics · **Usado por:** app-window, app-console, app-web, cli.
+**Capa:** Runtime/servidor de sesiones · **Depende de:** types, kernel, platform, config, descriptores de graphics · **Usado por:** window, console, web, cli.
 
 **Layout de código:** [RFMT](../../40-standards/05-code-structure.md).
 

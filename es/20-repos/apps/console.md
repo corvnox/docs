@@ -1,5 +1,4 @@
-# app-console
-
+# console
 **Capa:** Host de consola básica / instalador / recuperación · **Depende de:** types, kernel, render (software), session/ipc, config · **Usado por:** live ISOs, instaladores, servidores, recuperación.
 
 **Layout de código:** [RFMT](../../40-standards/05-code-structure.md).
@@ -7,7 +6,7 @@
 ## Árbol estructural
 
 ```text
-app-console/
+console/
 ├── Cargo.toml
 ├── Cargo.lock
 ├── rust-toolchain.toml

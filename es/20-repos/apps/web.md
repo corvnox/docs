@@ -1,5 +1,4 @@
-# app-web
-
+# web
 **Capa:** Cliente web y núcleo WASM · **Depende de:** types, vt, kernel (wasm), protocolo IPC de session · **Usado por:** usuarios de navegador, despliegues de terminal remota.
 
 **Layout de código:** [RFMT](../../40-standards/05-code-structure.md).
@@ -7,7 +6,7 @@
 ## Árbol estructural
 
 ```text
-app-web/
+web/
 ├── Cargo.toml
 ├── Cargo.lock
 ├── rust-toolchain.toml

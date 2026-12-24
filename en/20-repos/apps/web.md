@@ -1,5 +1,4 @@
-# app-web
-
+# web
 **Layer:** Web client and WASM core · **Depends on:** types, vt, kernel (wasm), session IPC protocol · **Consumed by:** browser users, remote-terminal deployments.
 
 **Code layout:** [RFMT](../../40-standards/05-code-structure.md).
@@ -7,7 +6,7 @@
 ## Structural tree
 
 ```text
-app-web/
+web/
 ├── Cargo.toml
 ├── Cargo.lock
 ├── rust-toolchain.toml
