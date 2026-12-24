@@ -25,7 +25,7 @@ El stack se elige para que el kernel quede liviano, los adaptadores sean reempla
 |---|---|---|
 | Ventana/GPU | `winit 0.30.13`, `wgpu 31.0.1` | Windowing multiplataforma + wgpu (Vulkan/Metal/DX12/GL/WebGPU); renderer software es fallback obligatorio; GL-only vía `glow`/`glutin` solo justificado. |
 | PTY | `portable-pty 0.9.0` | Candidato PTY Unix + ConPTY Windows; crate de plataforma propio para termios2/TIOCPKT/serial. |
-| Unix | `rustix 1.1.7`, `nix 0.32.0`, `libc 0.2.192` | Syscalls/termios/señales/ioctls; aislar `unsafe` en `corvnox-platform-unix` con `// SAFETY:`. |
+| Unix | `rustix 1.1.7`, `nix 0.32.0`, `libc 0.2.192` | Syscalls/termios/señales/ioctls; aislar `unsafe` en `platform/src/unix/` con `// SAFETY:` (paquete `corvnox-platform`). |
 | Windows | `windows-sys 0.101.0` | ConPTY (`CreatePseudoConsole`/`ResizePseudoConsole`/`ClosePseudoConsole`/`PROC_THREAD_ATTRIBUTE_PSEUDOCONSOLE`), consola Win32/IME/DPI/clipboard/DWM; importa `conpty.dll` nuevo. |
 | macOS | ecosistema Cocoa/AppKit/`objc2`, CoreText/Metal vía wgpu | `openpty`/`posix_openpt`, posix_spawn/fork safety, IME/clipboard/accesibilidad, APIs `NSVisualEffectView`/titlebar. |
 | Host de consola | `libdrm`/DRM dumb buffers, `libinput`/evdev, `libxkbcommon`, `libseat`/logind/seatd, FreeType/PSF/Unifont | Consola KMS con fallback KMS->fbcon->serial; fuente bitmap incorporada; sin compositor/fontconfig daemon. |
@@ -38,7 +38,7 @@ El stack se elige para que el kernel quede liviano, los adaptadores sean reempla
 | Config | `serde 1.0.230`, `toml 1.2.3`, opcional `kdl 6.7.1`, `ron 0.12.3`, `notify 9.0.1` | TOML default pero loader enchufable; validación/hot reload/swap atómico; import/export de temas; config sin dependencia de kernel/render. |
 | CLI/IPC | `clap 4.6.10`, `tracing 0.1.45`, `tokio 1.55.0` (solo bordes), `mio 1.2.6`/`polling 3.12.0` opcional | Control/eventos locales versionados; colas acotadas; async solo en bordes daemon/IPC/media; core síncrono. |
 | Plugins | `wasmtime 52.0.1` (component model/WASI 0.2/WIT), `extism 1.42.0`, `wasmer 7.6.0` (alternativa) | Runtime de plugins no confiables con fuel/epoch/memoria y bróker de capacidades; `mlua 0.12.3`/`rhai 1.27.0` solo scripting confiable de config; evitar ABI nativa de terceros con `abi_stable 0.11.3`. |
-| FFI | header estilo `cbindgen` + `catch_unwind`; sin ABI Rust estable | Embebido ABI C (`corvnox-extensions/corvnox-ffi`); handles opacos, funciones versionadas, sin unwind por FFI. |
+| FFI | header estilo `cbindgen` + `catch_unwind`; sin ABI Rust estable | Embebido ABI C (repo `extensions`, paquete `corvnox-ffi`); handles opacos, funciones versionadas, sin unwind por FFI. |
 | TUI (UI/CLI propio) | `ratatui 0.30.2`, `crossterm 0.29.0` | Opcional para settings/UI de plugins/herramientas; nunca para emular terminal. Evitar `tui 0.19.0`; `termion 4.0.6` solo Unix. |
 
 ## Tooling de calidad

@@ -14,16 +14,16 @@
   deny.toml             # política de licencias/duplicados/advisories
   src/...               # repo de un crate (layout RFMT dentro de src)
   tests/                # integración/golden (repo de un crate)
-  O (repo workspace)
-  crates/<member>/src/  # miembro de repo multi-crate (carpeta puede ser libs/<name>)
+  O (workspace multi-crate, p. ej. libs temporal)
+  crates/<member>/src/  # directorio de miembro corto; nunca con prefijo corvnox-
   <member>/Cargo.toml   # el nombre de paquete queda con namespace (corvnox-*)
   <member>/tests/       # unit/integración/golden
   <member>/benches/     # cuando sea sensible a rendimiento
-  docs/                 # docs de módulo/ADRs si no van en el meta repo corvnox
-  .github/workflows/ci.yml # llama al workflow reutilizable del repo corvnox
+  docs/                 # docs de módulo/ADRs si no van en el meta repo docs
+  .github/workflows/ci.yml # llama al workflow reutilizable del meta repo docs
 ```
 
-Reglas: preferir un crate raíz único (`src/`) salvo que hagan falta varios crates publicables/con frontera; las carpetas de members son libres (`crates/<name>` o `libs/<name>`) mientras los nombres de paquete mantienen namespace (`corvnox-*`); un propósito/límite claro por crate (los módulos internos siguen RFMT); sin dependencias cíclicas; `#![forbid(unsafe_code)]` salvo en `corvnox-platform`/`corvnox-extensions` (parte FFI); superficie `pub` mínima; sin re-exports glob en el núcleo; errores tipados.
+Reglas: preferir un crate raíz único (`src/`) salvo que hagan falta varios crates publicables/con frontera (kernel, input, cli, render, platform y session son de un solo crate); los directorios de members multi-crate son cortos (`crates/<name>` o `<name>`) y nunca llevan `corvnox-`; los nombres de paquete mantienen namespace (`corvnox-*`). Un propósito/límite claro por crate (los módulos internos siguen RFMT); sin dependencias cíclicas; `#![forbid(unsafe_code)]` salvo módulos de backend de plataforma (`platform/src/unix/`, etc.) y la parte FFI de extensions, cada uno con `// SAFETY:`; superficie `pub` mínima; sin re-exports glob en el núcleo; errores tipados.
 
 ## Reglas Rust
 

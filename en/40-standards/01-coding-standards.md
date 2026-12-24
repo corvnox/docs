@@ -14,16 +14,16 @@
   deny.toml             # license/duplicate/advisory policy
   src/...               # single-crate repo (RFMT layout inside src)
   tests/                # integration/golden (single-crate repo)
-  OR (workspace repo)
-  crates/<member>/src/  # multi-crate repo member (folder may be libs/<name>)
+  OR (multi-crate workspace, e.g. temporary libs)
+  crates/<member>/src/  # short member directory; never prefix with corvnox-
   <member>/Cargo.toml   # package name stays namespaced (corvnox-*)
   <member>/tests/       # unit/integration/golden
   <member>/benches/     # when performance-sensitive
-  docs/                 # module docs/ADRs if not in corvnox meta
-  .github/workflows/ci.yml # calls reusable workflow from corvnox org repo
+  docs/                 # module docs/ADRs if not in docs meta repo
+  .github/workflows/ci.yml # calls reusable workflow from docs meta repo
 ```
 
-Rules: prefer a single root crate (`src/`) unless multiple publishable/boundary crates are needed; workspace member folders are free (`crates/<name>` or `libs/<name>`) while package names stay namespaced (`corvnox-*`); one clear purpose/boundary per crate (internal modules follow RFMT); no cyclic deps; `#![forbid(unsafe_code)]` unless the repo is `corvnox-platform`/`corvnox-extensions` (FFI part); keep `pub` surface minimal; no `prelude` glob re-exports in core; errors typed.
+Rules: prefer a single root crate (`src/`) unless multiple publishable/boundary crates are needed (kernel, input, cli, render, platform and session are single-crate); multi-crate workspace member directories are short (`crates/<name>` or `<name>`) and never carry `corvnox-`; package names stay namespaced (`corvnox-*`). One clear purpose/boundary per crate (internal modules follow RFMT); no cyclic deps; `#![forbid(unsafe_code)]` except platform backend modules (`platform/src/unix/`, etc.) and the extensions FFI part, each with `// SAFETY:`; keep `pub` surface minimal; no `prelude` glob re-exports in core; errors typed.
 
 ## Rust rules
 
@@ -31,7 +31,7 @@ Rules: prefer a single root crate (`src/`) unless multiple publishable/boundary 
 - No panics on untrusted input: use checked arithmetic, `get`, `try_from`, explicit limits. `unwrap` allowed only in tests/build scripts/examples with justification.
 - Error model: `thiserror` in libraries, `anyhow` only in binaries; error types carry path/context; never swallow errors silently; protocol errors are values, not panics.
 - Async: not in core; `tokio` only in daemon/IPC/media/plugin-host edges; bounded channels; no locks across `.await`; cancellation/backpressure everywhere.
-- `unsafe`: only in `corvnox-platform` and `corvnox-extensions` FFI; each block `// SAFETY:` with invariants; Miri/ASan/UBSan where feasible; no `unsafe` in core crates.
+- `unsafe`: only in platform backend modules (`platform/src/unix/`, etc.) and the extensions repo FFI part; each block `// SAFETY:` with invariants; Miri/ASan/UBSan where feasible; no `unsafe` in core crates.
 - Dependencies: minimal, justified in PR; pin heavy/unstable crates exactly; `cargo-deny`/audit; no duplicate major versions without ADR; feature-gate optional codecs/media/plugins/platforms in separate crates; license allowlist.
 - No hidden global state: clocks, randomness, env, fs and network are injected via traits; deterministic tests.
 - Public API docs (`missing_docs` for libraries), examples compile, `cargo doc` clean; no emojis in source/docs unless requested.
