@@ -20,4 +20,5 @@ Bilingual definitions and repository construction manuals for the **Corvnox** or
 2. If an aspect needs multiple documents, they live in a folder with a short `00-index.md` that links them first.
 3. New, renamed or removed docs must be linked from their section subindex (and group subindex for repos) and validated for line limits, links and parity.
 4. Repository manuals follow the common template: purpose/layer, structural tree, what belongs where, contracts/boundaries, construction manual, quality gates.
-5. The `corvnox` meta repo owns docs, ADRs, governance, templates and reusable CI; product repos never depend on it as a runtime crate.
+5. The `docs` meta repo owns docs, ADRs, governance, templates and reusable CI; product repos never depend on it as a runtime crate.
+6. Repo and crate-directory names never repeat the org prefix (`corvnox-`); `corvnox-*` is only a Cargo package/import name. Single-crate repos use root `Cargo.toml` + `src/`; multi-crate workspaces use short crate directories (see [repo index](en/20-repos/00-index.md)).

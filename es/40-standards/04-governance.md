@@ -2,9 +2,10 @@
 
 ## Propiedad de repositorios y política de dependencias
 
-- Cada repo tiene owner/CODEOWNERS con nombre. `corvnox` (meta) es dueño de docs, proceso ADR, templates y CI reutilizable. Cambios en aristas públicas de dependencias o capa requieren ADR.
+- Regla de nombres: los repos viven en la org `corvnox` con nombres cortos (`kernel`, `input`, `cli`, `render`, `platform`, `session`, `libs`, `docs`; futuros `types`, `text`, `vt`, ...), nunca `corvnox-*`. Los directorios de crates bajo `crates/` tampoco llevan el prefijo; los repos de un solo crate mantienen `Cargo.toml` + `src/` en la raíz. `corvnox-*` queda reservado para nombres de paquetes Cargo e imports.
+- Cada repo tiene owner/CODEOWNERS con nombre. `docs` (meta) es dueño de docs, proceso ADR, templates y CI reutilizable. Cambios en aristas públicas de dependencias o capa requieren ADR.
 - La dirección de dependencias y el confinamiento de `unsafe` se imponen en CI, no solo por convención. Agregar un repo nuevo requiere: propósito, capa, owner, README con manual, CI que llame al workflow de la org, licencia/notice, lista de dependencias.
-- El CI compartido/workflows reutilizables viven en `corvnox`; el workflow de cada repo los llama y fija actions por commit SHA.
+- El CI compartido/workflows reutilizables viven en `docs` (meta); el workflow de cada repo los llama y fija actions por commit SHA.
 
 ## Checks CI obligatorios (branch protection en cada repo)
 
@@ -19,7 +20,7 @@
 ## Versionado y releases
 
 - Las librerías públicas siguen SemVer; los plugins host usan API versión N/N-1; esquemas wire/IPC y manifests de plugins llevan versión explícita; el esquema de config tiene migraciones.
-- Releases: nightly/rolling para apps (`corvnox-app-window`, `app-console`, `app-web`, `cli`), semver estable para librerías/crates/plugins; tags `vX.Y.Z`; notas con cambios, problemas conocidos, sección de seguridad, resumen de conformidad/benchmarks y matriz de features/plataformas.
+- Releases: nightly/rolling para apps (`app-window`, `app-console`, `app-web`, `cli`), semver estable para librerías/crates/plugins; tags `vX.Y.Z`; notas con cambios, problemas conocidos, sección de seguridad, resumen de conformidad/benchmarks y matriz de features/plataformas.
 - Artefactos: checksums, firmas, SBOM, instrucciones de build reproducible, archivos NOTICE/licencia; nunca publicar binarios sin firma ni checksums.
 - Cambios rotos: ventana de deprecación de al menos un minor; ADR/notas de upgrade; tests de compatibilidad para plugins antiguos/archivos de config.
 - Seguridad: contacto de divulgación privada en `SECURITY.md`, objetivo de divulgación coordinada de 90 días, advisories + backports para releases soportadas, crédito; los fixes de seguridad no esperan al tren de features.

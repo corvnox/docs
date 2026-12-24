@@ -4,7 +4,7 @@
 
 ```text
 ┌────────────────────────────────────────────────────────────────────────────┐
-│ Hosts / apps      corvnox-app-window · app-console · app-web · cli          │
+│ Hosts / apps      app-window · app-console · app-web · cli                 │
 ├────────────────────────────────────────────────────────────────────────────┤
 │ Runtime           session (tabs/panes/daemon/shell) · config · ipc         │
 │ Extensions        plugins (API/host/SDK) · ffi                              │
@@ -12,13 +12,13 @@
 │ Adapters          platform (pty/unix/windows/macos/serial)                  │
 │                   render + render-gpu + text · graphics · media             │
 ├────────────────────────────────────────────────────────────────────────────┤
-│ Kernel            corvnox-kernel: screen/grid/modes/scrollback/reflow/      │
+│ Kernel            kernel: screen/grid/modes/scrollback/reflow/             │
 │                   selection/marks/damage (minimal core; no input code)      │
 ├────────────────────────────────────────────────────────────────────────────┤
-│ Protocol/text     corvnox-text: UTF-8/width/cluster policy · corvnox-vt:    │
+│ Protocol/text     text: UTF-8/width/cluster policy · vt:                    │
 │                   DFA parser and sequence codecs                            │
 ├────────────────────────────────────────────────────────────────────────────┤
-│ Primitives        corvnox-types: ids, geometry, colors, attrs, events, wire │
+│ Primitives        types: ids, geometry, colors, attrs, events, wire DTOs    │
 └────────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -41,28 +41,31 @@
 
 ## Repository graph (no cycles)
 
+Graph labels are repositories; Cargo package names keep the `corvnox-` prefix
+(e.g. repo `kernel` -> package `corvnox-kernel`).
+
 ```text
-corvnox-types                         # base primitives; no internal deps
-  ├── corvnox-text                    # UTF-8 decode, width tables, cluster interning
-  │     └── corvnox-vt                # streaming parser; depends on text
-  │           └── corvnox-kernel      # minimal core; types + text + vt only
-  │                  ├── corvnox-render     # contract/software + render-gpu (read-only kernel view)
-  │                  └── corvnox-session    # session/ipc/daemon/shell integration
-  │                        ├── corvnox-config   # schema/themes; consumed by session/apps/cli
-  │                        └── corvnox-graphics # image protocols/store; media builds on it
-  │                              └── corvnox-media
-  ├── corvnox-input                   # deterministic input encoder; types only
-  ├── corvnox-platform                # pty/unix/windows/macos/replay; implements PTY traits
-  ├── corvnox-extensions              # plugin api/host/sdk; ffi uses public kernel/session APIs
-  └── top hosts: corvnox-app-window · corvnox-app-console · corvnox-app-web · corvnox-cli
+types                                 # base primitives; no internal deps
+  ├── text                            # UTF-8 decode, width tables, cluster interning
+  │     └── vt                        # streaming parser; depends on text
+  │           └── kernel              # minimal core; types + text + vt only
+  │                  ├── render       # contract/software + render-gpu (read-only kernel view)
+  │                  └── session      # session/ipc/daemon/shell integration
+  │                        ├── config     # schema/themes; consumed by session/apps/cli
+  │                        └── graphics   # image protocols/store; media builds on it
+  │                              └── media
+  ├── input                           # deterministic input encoder; types only
+  ├── platform                        # pty/unix/windows/macos/replay; implements PTY traits
+  ├── extensions                      # plugin api/host/sdk; ffi uses public kernel/session APIs
+  └── top hosts: app-window · app-console · app-web · cli
         (compose types/text/vt/kernel/input/render/session/config/platform/ipc/extensions as needed)
 ```
 
 ## Rules
 
-1. `corvnox-kernel` never depends on `render`, `platform`, `session`, `config`, `ipc`, `input`, plugins, async runtimes or clocks.
+1. `kernel` never depends on `render`, `platform`, `session`, `config`, `ipc`, `input`, plugins, async runtimes or clocks.
 2. Renderer consumes `FrameInput` (read-only snapshot + damage); kernel never calls renderer.
-3. `corvnox-session` owns PTYs and screen instances; UI hosts are clients (in-process direct mode or daemon IPC).
+3. `session` owns PTYs and screen instances; UI hosts are clients (in-process direct mode or daemon IPC).
 4. Protocol semantics stay out of the parser state machine: handlers live in kernel/protocol modules registered by dispatch table.
 5. CI enforces dependency direction (`cargo tree` / bans), `unsafe` confinement and feature matrix.
-6. Extensions depend on `types` (plus public kernel/session APIs only for `corvnox-ffi`); session/daemon never import extensions. Plugin hosting is composed by app hosts or run as a sidecar through IPC/capability traits.
+6. Extensions depend on `types` (plus public kernel/session APIs only for the FFI part, package `corvnox-ffi`); session/daemon never import extensions. Plugin hosting is composed by app hosts or run as a sidecar through IPC/capability traits.
