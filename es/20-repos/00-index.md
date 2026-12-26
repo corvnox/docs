@@ -20,6 +20,9 @@ Corvnox Terminal está separada por capas para que cada frontera tenga dueño, c
 - `render/` — repo `render` (paquete `corvnox-render`; renderer software + PPM, docs/).
 - `platform/` — repo adaptador de SO/PTY, crate único en la raíz (paquete `corvnox-platform`; `src/pty/` contratos portables y `src/unix/` backend).
 - `session/` — repo host de sesión en modo directo, crate único en la raíz (paquete `corvnox-session`; `Cargo.toml`, `src/`, `tests/`).
+- `graphics/` — repo local de protocolos de imagen acotados (paquete `corvnox-graphics`; PNG/zlib/Sixel/Kitty/iTerm2, docs/, sin crates externos).
+- `skins/` — repo de skins de UI intercambiables y perfiles de módulos (paquete `corvnox-skins`; macOS Terminal/iTerm2/kitty/PowerShell, docs/, sin dependencias).
+- `window/` — host GUI de escritorio Linux (paquete `window`; skins, módulos, pipeline de imágenes, wgpu, docs/).
 - Cada repo/carpeta anterior tiene su propio `docs/` con índice bilingüe EN/ES, especificación, build, uso y requisitos.
 - Los árboles estructurales de los manuales de repo describen el layout objetivo de crate/repo; los repos tempranos pueden ser de un solo crate hasta el split.
 
@@ -48,6 +51,6 @@ Corvnox Terminal está separada por capas para que cada frontera tenga dueño, c
 
 ## Orden de dependencias para construir (nombres de paquetes Cargo)
 
-`corvnox-types` → `corvnox-text` → `corvnox-vt` → `corvnox-kernel`; `corvnox-input` (solo types) → `corvnox-platform` / `corvnox-render` / `corvnox-graphics` → `corvnox-config` / `corvnox-session` / `corvnox-media` / `corvnox-extensions` → apps (`window`, `console`, `web`, `cli`). El meta `docs` es independiente (solo docs/CI).
+`corvnox-types` → `corvnox-text` → `corvnox-vt` → `corvnox-kernel`; `corvnox-input` (solo types) → `corvnox-platform` / `corvnox-render` / `corvnox-graphics` / `corvnox-skins` → `corvnox-config` / `corvnox-session` / `corvnox-media` / `corvnox-extensions` → apps (`window`, `console`, `web`, `cli`). El meta `docs` es independiente (solo docs/CI).
 
 Las puertas de fase para cuándo cada repo pasa a ser no trivial están en [Roadmap](../10-architecture/05-roadmap.md). [English](../../en/20-repos/00-index.md).

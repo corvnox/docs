@@ -20,6 +20,9 @@ Corvnox Terminal is split by layer so each boundary has an owner, a contract and
 - `render/` — repo `render` (package `corvnox-render`; software renderer + PPM, docs/).
 - `platform/` — OS/PTY adapter repo, single crate at root (package `corvnox-platform`; `src/pty/` portable contracts and `src/unix/` backend).
 - `session/` — direct-mode session host repo, single crate at root (package `corvnox-session`; `Cargo.toml`, `src/`, `tests/`).
+- `graphics/` — local bounded image protocol repo (package `corvnox-graphics`; PNG/zlib/Sixel/Kitty/iTerm2 store, docs/, zero external crates).
+- `skins/` — interchangeable UI skin and module profile repo (package `corvnox-skins`; macOS Terminal/iTerm2/kitty/PowerShell, docs/, zero dependencies).
+- `window/` — Linux desktop GUI host (package `window`; skins, modules, image pipeline, wgpu, docs/).
 - Every repo/folder above carries its own `docs/` with bilingual EN/ES index, specification, build, usage and requirements.
 - Structural trees in repo manuals describe the target crate/repo layout; early repos may be single-crate until split.
 
@@ -48,6 +51,6 @@ Corvnox Terminal is split by layer so each boundary has an owner, a contract and
 
 ## Dependency order for building (Cargo package names)
 
-`corvnox-types` → `corvnox-text` → `corvnox-vt` → `corvnox-kernel`; `corvnox-input` (types only) → `corvnox-platform` / `corvnox-render` / `corvnox-graphics` → `corvnox-config` / `corvnox-session` / `corvnox-media` / `corvnox-extensions` → apps (`window`, `console`, `web`, `cli`). `docs` meta is independent (docs/CI only).
+`corvnox-types` → `corvnox-text` → `corvnox-vt` → `corvnox-kernel`; `corvnox-input` (types only) → `corvnox-platform` / `corvnox-render` / `corvnox-graphics` / `corvnox-skins` → `corvnox-config` / `corvnox-session` / `corvnox-media` / `corvnox-extensions` → apps (`window`, `console`, `web`, `cli`). `docs` meta is independent (docs/CI only).
 
 Phase gates for when each repo becomes non-trivial are in [Roadmap](../10-architecture/05-roadmap.md). [Español](../../es/20-repos/00-index.md).
