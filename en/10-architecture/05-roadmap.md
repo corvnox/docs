@@ -2,9 +2,9 @@
 
 Each phase ends with a usable deliverable and a gate; do not start the next phase's non-essential work early. Repos are listed in `20-repos/`.
 
-## Local status (2026-12-24)
+## Local status (2026-12-28)
 
-Local staging has Phase 1/2 repos and docs in progress; Phase 0 ADRs/CI scaffolding is not complete. Kernel golden and property tests pass (27 test files, 114 tests); the PTY matrix passes (`/bin/sh`, `less`, `vim`, `tmux`; `htop`/`fzf`/`dialog` tests added), deterministic fuzz smoke and benchmark baselines are in place, and `cargo-fuzz` targets compile; libFuzzer runs, external conformance baselines and remaining apps are pending.
+Staging contains the Phase 1 libraries (`libs/{types,text,vt}`, `kernel`, `input`, `cli`) and the Phase 2 repos present (`platform`, `render`, `fonts`, `graphics`, `skins`, `window`, `session`); each has bilingual docs and a fmt/clippy/test CI workflow, and `docs` runs the docs checker in CI. `session` is still a direct-mode one-pane host with opt-in shell integration scripts and terminfo sources. Multi-pane layouts, detach/reattach, persistence, IPC/daemon, full graphics/media conformance matrices and external fuzzing baselines remain pending.
 
 ## Phase 0 — Decisions and scaffolding
 

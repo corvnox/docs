@@ -23,7 +23,7 @@ docs/                                 # this meta repository (org docs, process,
 ├── governance/{repos.md,releases.md,licensing.md,security.md}
 ├── templates/{repo/,crate/,plugin/,issue/,pr/}
 ├── .github/
-│   ├── workflows/{ci-reusable.yml,release-reusable.yml,docs.yml}
+│   ├── workflows/{ci.yml,ci-reusable.yml,release-reusable.yml}
 │   ├── ISSUE_TEMPLATE/
 │   ├── PULL_REQUEST_TEMPLATE.md
 │   └── CODEOWNERS
@@ -38,7 +38,7 @@ docs/                                 # this meta repository (org docs, process,
 ## Contracts and boundaries
 
 - No product code; no terminal implementation; product repos depend on this only for docs/process/CI, never as a runtime crate.
-- Docs rules live in [docs/README.md](../../README.md) and will be enforced by planned `scripts/check-docs.py`: <=100 lines, EN/ES parity, updated section/group indexes, main index links only to section subindexes.
+- Docs rules live in [docs/README.md](../../README.md) and are enforced by `scripts/check-docs.py` (run by `.github/workflows/ci.yml`): <=100 lines, EN/ES parity, valid relative links, updated section/group indexes, main index links only to section subindexes and no orphan docs.
 - License decision is recorded via ADR-0003; governance docs must match LICENSE/NOTICE files in every repo.
 - Templates enforce repo anatomy, README manual sections, license headers, CI call, and security/perf checklists.
 

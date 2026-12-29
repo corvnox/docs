@@ -2,9 +2,9 @@
 
 Cada fase termina con un entregable usable y una puerta; no adelantar trabajo no esencial de la fase siguiente. Los repos están en `20-repos/`.
 
-## Estado local (2026-12-24)
+## Estado local (2026-12-28)
 
-El staging local tiene repos de Fase 1/2 y docs en progreso; los ADRs/andamiaje CI de Fase 0 no están completos. Los tests golden y de propiedades del kernel pasan (27 archivos de test, 114 tests); la matriz PTY pasa (`/bin/sh`, `less`, `vim`, `tmux`; pruebas de `htop`/`fzf`/`dialog` agregadas), el fuzz smoke determinista y benchmarks base están listos, y los objetivos `cargo-fuzz` compilan; corridas libFuzzer, baselines de conformidad externos y apps restantes están pendientes.
+El staging contiene las librerías de Fase 1 (`libs/{types,text,vt}`, `kernel`, `input`, `cli`) y los repos de Fase 2 presentes (`platform`, `render`, `fonts`, `graphics`, `skins`, `window`, `session`); cada uno tiene docs bilingües y un workflow CI de fmt/clippy/test, y `docs` ejecuta el checker de docs en CI. `session` sigue siendo un host directo de un panel con scripts de shell integration y fuentes terminfo opcionales. Múltiples paneles/layouts, detach/reattach, persistencia, IPC/daemon, matrices completas de conformidad de graphics/media y baselines de fuzzing externo siguen pendientes.
 
 ## Fase 0 — Decisiones y andamiaje
 
