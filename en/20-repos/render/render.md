@@ -25,7 +25,10 @@ render/
 │   │   │   ├── display_list.rs      # backend-neutral draw batches
 │   │   │   ├── traits.rs            # Renderer, TextEngine, atlas contracts
 │   │   │   ├── style.rs             # resolve ColorSpec/theme/selection/cursor layers
-│   │   │   ├── software/{mod.rs,surface.rs,raster.rs,effects.rs,images.rs}
+│   │   │   ├── options.rs           # RenderOptions: prefer_font/box_drawing/block_elements/braille
+│   │   │   ├── surface/{mod.rs,pixels.rs,blend.rs} # RGB + parallel straight-alpha RGBA
+│   │   │   ├── software/{mod.rs,renderer.rs,pipeline.rs,background.rs,content.rs,decoration.rs,cursor.rs,images.rs}
+│   │   │   ├── software/sprites/{mod.rs,box_drawing.rs,box_curves.rs,box_dash.rs,box_table.rs,block.rs,braille.rs,canvas.rs}
 │   │   │   └── harness.rs           # offscreen scenes + golden PNG compare
 │   │   └── tests/{golden_pixels.rs,damage_equivalence.rs,glyph_parity.rs}
 │   ├── text-engine/         # shaping, font fallback, glyph cache interface
@@ -46,7 +49,8 @@ render/
 ## What belongs where
 
 - Renderer contract (`FrameInput` snapshot/damage), style resolution, display lists, software renderer, golden harness.
-- Text engine: font discovery/fallback (fontdb/CoreText/DirectWrite), shaping cache, glyph raster/atlas interface, built-in box/block sprites; ligatures optional and mapped to cells; OSC 66 text sizing ignored safely until grid-integrated.
+- Software surface and sprites: `Surface` stores RGB pixels plus a parallel straight-alpha RGBA buffer; composition is source-over straight-alpha coverage. `RenderOptions` has `prefer_font` (default `false`) and the range toggles `box_drawing`/`block_elements`/`braille` (default `true`) for `software/sprites`: box-drawing `U+2500..=U+257F`, block elements/shades `U+2580..=U+259F` and braille `U+2800..=U+28FF`. By default enabled sprites win over the font source; `prefer_font = true` prefers the font glyph and keeps sprites as fallback when the source declines; a disabled range falls back to the glyph source/bitmap glyph. Shades `░▒▓` dither in global surface coordinates (no seams), box strokes scale per axis (horizontal ~2 px on tall cells, vertical 1 px), and braille dots use `div_ceil(2)` height.
+- Text engine: font discovery/fallback (fontdb/CoreText/DirectWrite), shaping cache, glyph raster/atlas interface; ligatures optional and mapped to cells; OSC 66 text sizing ignored safely until grid-integrated.
 - GPU backend crate: wgpu device/surface/atlas/pipelines/present (pinned versions in [Tech stack](../../10-architecture/07-tech-stack.md)), image compositor, device-loss recovery.
 
 ## Contracts and boundaries
@@ -54,6 +58,7 @@ render/
 - Renderer never mutates screen or holds kernel locks during GPU work; no window/winit/OS or session dependency here (apps own windows).
 - Software renderer is mandatory and feature-complete for cells/effects/images; GPU backend is optional/replaceable.
 - Text engine does not decide cell widths; it shapes/rasterizes clusters and maps glyphs back to cells without breaking selection/copy.
+- Alpha is per-pixel straight-alpha: cell backgrounds without an explicit background start at alpha 0, glyphs/text/cursor composite opaque coverage; box/block/braille sprites render geometry without depending on a font.
 - Heavy deps (`wgpu` and windowing) live only in `gpu`/apps; core render stays light.
 
 ## Construction manual
@@ -68,4 +73,4 @@ render/
 
 ## Quality gates
 
-- Golden pixels (software; GPU parity when possible), damage incremental==full redraw every frame, atlas eviction, device loss/llvmpipe smoke, frame benchmarks with budgets.
+- Golden pixels (software; GPU parity when possible), damage incremental==full redraw every frame, alpha/sprite option coverage, atlas eviction, device loss/llvmpipe smoke, frame benchmarks with budgets.

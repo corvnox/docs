@@ -23,17 +23,29 @@ El tema del SO (`light`/`dark`/`auto`) y accesibilidad (reducir movimiento, redu
 ## Ejemplo (TOML)
 
 ```toml
+opacity = 0.92            # multiplicador global top-level, 0.2..=1.0
+
 [ui.window]
-decorations = "none"      # native | client | none
-titlebar = "tabs"         # native | hidden | tabs | custom
 background = "acrylic"    # solid | transparent | blur | acrylic | mica | vibrancy
-opacity = 0.92
+opacity = 0.92            # alpha de la capa de fondo, 0.0..=1.0
 blur = true
-controls = "overlay"      # native | overlay | none
+transparent_cells = false # SGR no tiene alpha; default off
 
 [ui.window.transparency]
 respect_reduced_transparency = true
 fallback = "solid"        # solid | dim | none
+# prefer = "mica"         # override opcional de background
+
+[ui.rendering]
+prefer_font = false       # true prefiere glifos de fuente; sprites como fallback
+box_drawing = true        # sprites geométricos: U+2500..=257F
+block_elements = true     # U+2580..=259F
+braille = true            # U+2800..=28FF
+
+[effects]
+enabled = true
+shaders = ["x-trail"]     # máx 16 nombres; [] = coste cero
+animation_step_ms = 8     # 1..=1000
 
 [terminal]
 scrollback_lines = 100000
@@ -57,7 +69,7 @@ enabled = true
 default_policy = "deny"   # deny | prompt | allow (overrides por capacidad)
 ```
 
-Cualquier clave que cambie chrome del SO se resuelve contra la capacidad de la plataforma: `acrylic` en Linux sin blur del compositor cae silenciosamente a `transparent`/`solid` y reporta el fallback en logs/UI; nunca simularlo.
+Cualquier clave que cambie chrome del SO se resuelve contra la capacidad de la plataforma: `acrylic` en Linux sin blur del compositor resuelve a `blur` genérico cuando existe o al `fallback` configurado (`solid`/`dim`), reportando motivo y hint del compositor en logs/UI; nunca simularlo.
 
 ## Temas
 
@@ -65,9 +77,10 @@ Modelo de tema: palette[0..15] + opcional 16..255, fg/bg/cursor por defecto, sel
 
 ## Claves de UI (barra de título, transparencia, layout)
 
-- `decorations`, `titlebar`, `controls`, `tab_bar`, `padding`, `opacity`, `background`, `blur`, `corner_radius` (donde se soporte), `font`, `cursor`, `animations` (se respeta `prefers-reduced-motion`).
-- Overrides por perfil; overrides por SO (`[ui.window.windows]`, `[ui.window.macos]`, `[ui.window.linux]`), con herencia definida y testeada.
-- Ver `30-customization/01-titlebar-window.md` y `02-transparency-acrylic.md`.
+- Claves implementadas de `[ui.window]`: `background`, `opacity`, `blur`, `transparent_cells`, más `[ui.window.transparency]` (`respect_reduced_transparency`, `fallback`, `prefer` opcional); `opacity` top-level es el multiplicador global `0.2..=1.0`.
+- `[ui.rendering]` (`prefer_font` default `false`; `box_drawing`, `block_elements`, `braille` default `true`) controla sprites geométricos: los tres toggles activan sprites para box drawing `U+2500..=257F`, block elements/sombras `U+2580..=259F` y braille `U+2800..=28FF`; `prefer_font = true` prefiere el glifo de la fuente y deja los sprites como fallback. `[ui.tabs]` (`enabled` default `true` `[[ui.tabs.color_rules]]` (reglas ordenadas con wildcards `match_title`/`match_cwd` y colores por pestaña activa/inactiva/accent; ganan reglas posteriores y override manual), `show_new_button`, `show_close_button`, `#rrggbb` opcionales `strip_bg`/`active_bg`/`active_fg`/`inactive_bg`/`inactive_fg`/`accent`) y `[effects]` (ver [Shaders y efectos personalizados](../30-customization/04-shaders.md)).
+- Overrides por perfil; el comportamiento por SO se resuelve por capacidad en `platform::window_material`, no con claves de config duplicadas.
+- Ver [Barra de título y ventana](../30-customization/01-titlebar-window.md) y [Transparencia y acrílico](../30-customization/02-transparency-acrylic.md).
 
 ## Drop-ins y helpers de resolución
 
