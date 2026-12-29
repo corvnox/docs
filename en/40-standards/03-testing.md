@@ -52,5 +52,5 @@ Pin toolchain, fonts, locale, timezone, size, `TERM`, config, theme, app version
 ## Concrete tooling, checks and outputs
 
 - **Environment/tooling:** `cargo nextest`, `cargo-mutants` for parser/screen tests, Miri on unsafe/FFI unit tests, `cargo-semver-checks`/`cargo-hack`/`cargo-deny` in CI, `tracing` spans and bench artifacts. QEMU/OVMF BIOS+UEFI with serial `-nographic`/`console=ttyS0` and cidata; headless Weston/wlroots or Xvfb for window tests; WSLg for WSL.
-- **Docs checks:** `scripts/check-docs.py` (planned in `corvnox`) validates every doc <=100 lines, EN/ES path parity, no broken local links, no orphan docs (every doc reachable from its section subindex) and main index links only to section subindexes. Tests/CI fail on violations.
+- **Docs checks:** `scripts/check-docs.py` in the `docs` meta repo validates every doc <=100 lines, EN/ES path parity, no broken relative links, no orphan docs (every doc reachable from its section subindex) and main index links only to section subindexes. Its CI fails on violations.
 - **CI outputs:** artifacts per run (golden reports, conformance summaries, benchmark distributions, memory/startup logs, QEMU serial transcripts); failures include screen snapshots and reproduction commands; nightly fuzz corpus and benchmark trends tracked over time.

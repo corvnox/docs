@@ -23,7 +23,7 @@ session/
 │   ├── shell_integration/{mod.rs,install.rs,osc.rs,sanitize.rs}
 │   └── bin/corvnox-daemon.rs     # session server, detach/attach, remote stdio/SSH bridge
 ├── shell/{bash.sh,zsh.zsh,fish.fish,nushell.nu,pwsh.ps1,ssh-helper.sh}
-├── terminfo/{corvnox.ti,xterm-corvnox.ti}
+├── terminfo/{corvnox.ti,xterm-corvnox.ti,install.sh}
 ├── systemd/corvnox-daemon.service
 └── docs/README.md
 ```

@@ -23,7 +23,7 @@ docs/                                 # this meta repository (org docs, process,
 ├── governance/{repos.md,releases.md,licensing.md,security.md}
 ├── templates/{repo/,crate/,plugin/,issue/,pr/}
 ├── .github/
-│   ├── workflows/{ci-reusable.yml,release-reusable.yml,docs.yml}
+│   ├── workflows/{ci.yml,ci-reusable.yml,release-reusable.yml}
 │   ├── ISSUE_TEMPLATE/
 │   ├── PULL_REQUEST_TEMPLATE.md
 │   └── CODEOWNERS
@@ -38,7 +38,7 @@ docs/                                 # this meta repository (org docs, process,
 ## Contratos y fronteras
 
 - Sin código de producto; sin implementación de terminal; los repos de producto dependen de este solo para docs/proceso/CI, nunca como crate de runtime.
-- Las reglas de docs viven en [docs/README.md](../../README.md) y serán verificadas por el planificado `scripts/check-docs.py`: <=100 líneas, paridad EN/ES, índices de sección/grupo actualizados, índice principal solo con subíndices de sección.
+- Las reglas de docs viven en [docs/README.md](../../README.md) y las verifica `scripts/check-docs.py` (ejecutado por `.github/workflows/ci.yml`): <=100 líneas, paridad EN/ES, enlaces relativos válidos, índices de sección/grupo actualizados, índice principal solo con subíndices de sección y sin docs huérfanos.
 - La decisión de licencia se registra vía ADR-0003; los docs de gobernanza deben coincidir con LICENSE/NOTICE de cada repo.
 - Los templates imponen anatomía de repo, secciones del manual en README, cabeceras de licencia, llamada a CI y checklists de seguridad/rendimiento.
 
