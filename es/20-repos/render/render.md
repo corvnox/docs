@@ -25,7 +25,10 @@ render/
 │   │   │   ├── display_list.rs      # backend-neutral draw batches
 │   │   │   ├── traits.rs            # Renderer, TextEngine, atlas contracts
 │   │   │   ├── style.rs             # resolve ColorSpec/theme/selection/cursor layers
-│   │   │   ├── software/{mod.rs,surface.rs,raster.rs,effects.rs,images.rs}
+│   │   │   ├── options.rs           # RenderOptions: prefer_font/box_drawing/block_elements/braille
+│   │   │   ├── surface/{mod.rs,pixels.rs,blend.rs} # RGB + RGBA straight-alpha paralelo
+│   │   │   ├── software/{mod.rs,renderer.rs,pipeline.rs,background.rs,content.rs,decoration.rs,cursor.rs,images.rs}
+│   │   │   ├── software/sprites/{mod.rs,box_drawing.rs,box_curves.rs,box_dash.rs,box_table.rs,block.rs,braille.rs,canvas.rs}
 │   │   │   └── harness.rs           # offscreen scenes + golden PNG compare
 │   │   └── tests/{golden_pixels.rs,damage_equivalence.rs,glyph_parity.rs}
 │   ├── text-engine/         # shaping, font fallback, glyph cache interface
@@ -46,7 +49,8 @@ render/
 ## Qué va en cada parte
 
 - Contrato de renderer (`FrameInput` snapshot/damage), resolución de estilos, display lists, renderer software, harness golden.
-- Motor de texto: descubrimiento/fallback de fuentes (fontdb/CoreText/DirectWrite), caché de shaping, interfaz de raster/atlas de glifos, sprites propios de cajas/bloques; ligaduras opcionales y mapeadas a celdas; text sizing OSC 66 ignorado de forma segura hasta integrarse al grid.
+- Superficie y sprites software: `Surface` guarda píxeles RGB más un buffer RGBA straight-alpha paralelo; la composición es source-over con cobertura straight-alpha. `RenderOptions` tiene `prefer_font` (default `false`) y los toggles `box_drawing`/`block_elements`/`braille` (default `true`) para `software/sprites`: box-drawing `U+2500..=U+257F`, block elements/shades `U+2580..=U+259F` y braille `U+2800..=U+28FF`. Por defecto los sprites activos ganan a la fuente; `prefer_font = true` prefiere el glifo de la fuente y deja sprites como fallback si no hay glifo; un rango desactivado cae al glifo de la fuente/bitmap. Sombras `░▒▓` con dithering en coordenadas globales (sin costuras), trazos de caja escalados por eje (horizontal ~2 px en celdas altas, vertical 1 px) y puntos braille con `div_ceil(2)` de alto.
+- Motor de texto: descubrimiento/fallback de fuentes (fontdb/CoreText/DirectWrite), caché de shaping, interfaz de raster/atlas de glifos; ligaduras opcionales y mapeadas a celdas; text sizing OSC 66 ignorado de forma segura hasta integrarse al grid.
 - Crate backend GPU: device/surface/atlas/pipelines/present con wgpu (versiones fijadas en [Stack tecnológico](../../10-architecture/07-tech-stack.md)), compositor de imágenes, recuperación de device loss.
 
 ## Contratos y fronteras
@@ -54,6 +58,7 @@ render/
 - El renderer nunca muta la pantalla ni sostiene locks del kernel durante trabajo GPU; sin ventana/winit/SO ni dependencia de sesión acá (las apps poseen ventanas).
 - El renderer software es obligatorio y completo para celdas/efectos/imágenes; el backend GPU es opcional/reemplazable.
 - El motor de texto no decide anchos de celda; shapea/rasteriza clusters y mapea glifos a celdas sin romper selección/copia.
+- El alpha es straight-alpha por píxel: fondos de celda sin bg explícito parten en alpha 0, glifos/texto/cursor componen cobertura opaca; los sprites de cajas/bloques/braille dibujan geometría sin depender de una fuente.
 - Dependencias pesadas (`wgpu` y ventanas) viven solo en `gpu`/apps; render core queda liviano.
 
 ## Manual de construcción
@@ -68,4 +73,4 @@ render/
 
 ## Puertas de calidad
 
-- Píxeles golden (software; paridad GPU cuando se pueda), damage incremental==full redraw en cada frame, evicción de atlas, device loss/smoke llvmpipe, benchmarks de frame con presupuestos.
+- Píxeles golden (software; paridad GPU cuando se pueda), damage incremental==full redraw en cada frame, cobertura de alpha/opciones de sprites, evicción de atlas, device loss/smoke llvmpipe, benchmarks de frame con presupuestos.

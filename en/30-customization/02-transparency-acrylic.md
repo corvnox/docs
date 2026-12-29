@@ -1,63 +1,57 @@
 # Transparency, blur, Acrylic, Mica and vibrancy
 
-Background translucency is requested by the terminal but **granted by the OS/compositor**. Corvnox detects support, applies the best available material, and falls back cleanly. It never fakes blur by rendering a stale screenshot of the desktop.
+Background translucency is requested by the terminal but **granted by the OS/compositor**. Corvnox detects capability, applies the best available material and falls back cleanly. It never fakes blur with a screenshot of the desktop.
 
 ## Config surface
 
 ```toml
-[ui.window]
-background = "acrylic"   # solid | transparent | blur | acrylic | mica | vibrancy
-opacity = 0.92           # 0.0-1.0 for the terminal background layer
-blur = true              # request compositor/OS blur when available
-transparent_cells = false # allow SGR bg alpha? default off; truecolor has no alpha
-```
+opacity = 0.92              # top-level global multiplier, 0.2..=1.0 (present pass)
 
-```toml
+[ui.window]
+background = "acrylic"      # solid | transparent | blur | acrylic | mica | vibrancy
+opacity = 0.92              # background layer alpha, 0.0..=1.0
+blur = true                 # request compositor/OS blur where available
+transparent_cells = false   # SGR has no alpha; default false
+
 [ui.window.transparency]
 respect_reduced_transparency = true
-fallback = "solid"       # solid | dim | none
-[customization.windows]  # optional per-OS material preference
-prefer = "mica"          # mica | acrylic | blur | transparent
+fallback = "solid"          # solid | dim | none
+# prefer = "mica"           # optional background-mode override
 ```
 
-Precedence: explicit per-OS preference -> generic `background` -> OS accessibility (reduced transparency) -> safe `solid`. The resolved mode and fallback reason are visible in settings/logs.
+Precedence: `prefer` (when set) overrides `background` -> without `prefer`, `blur = true` upgrades a non-vendor `background` to `blur` -> reduced transparency replaces the request with `fallback` -> capability check (an unsupported material may still use generic `blur` when requested and supported) -> `fallback`. The resolved material, fallback reason and hint are logged once per change (`window material: requested=... applied=...`).
 
 ## Platform reality
 
 ### Windows 10/11
 
-- **Mica / Mica Alt / Acrylic / Tabbed** are DWM system backdrops on Windows 11 (`DWMWA_SYSTEMBACKDROP_TYPE` via `DwmSetWindowAttribute`), with `DwmExtendFrameIntoClientArea` to extend the frame into the client area. Mica is subtle wallpaper-tinted; Acrylic is blur+saturation; availability depends on build/GPU/theme.
-- Windows 10 has Acrylic via composition APIs (not equally guaranteed; check build); fall back to solid/dim.
-- DWM backdrop requires correct composition/transparency in the swapchain/render pass (clear alpha, premultiplied alpha, no opaque fullscreen cover); titlebar/custom chrome must cooperate.
-- Respect "Transparency effects" accessibility setting; test high contrast, remote desktop, multi-monitor DPI, battery/performance mode.
+- DWM backdrops are implemented in `platform` (`cfg(windows)`): `Mica` maps to `DWMWA_SYSTEMBACKDROP_TYPE = DWMSBT_MAINWINDOW`; `Blur`/`Acrylic` map to `DWMSBT_TRANSIENTWINDOW` and extend the frame into the client area (`DwmExtendFrameIntoClientArea`), via `DwmSetWindowAttribute`.
+- DWM has no plain-transparency or vibrancy backdrop: `Transparent`/`Vibrancy` resolve to `solid` with a reason. A null `HWND` or a rejected DWM call resets backdrop/frame and falls back to `solid`; the adapter never panics.
+- The backdrop needs correct composition (clear/premultiplied alpha, no opaque full-screen cover) and cooperating chrome; test remote desktop, multi-monitor DPI and high contrast. The Windows description currently reports no reduced-transparency signal.
 
 ### macOS
 
-- **Vibrancy/material** via `NSVisualEffectView` (sidebar, under-window, hudWindow, popover, etc.) behind the content view; `allowsVibrancy` and `titlebarAppearsTransparent` for chrome; full-size content view extends under toolbar.
-- `NSWorkspace.accessibilityDisplayShouldReduceTransparency` must force an opaque material/fallback. Full screen, Stage Manager, Mission Control, dark/light appearance, increased contrast and GPU/Metal layers need testing.
-- Metal layer composition: the terminal surface must be transparent where background alpha applies; text/glyphs remain opaque for readability.
+- Native AppKit vibrancy (`NSVisualEffectView`/`NSGlassEffectView`) is **pending**; no Objective-C FFI is called. The adapter reports no vibrancy support and returns opaque `solid` with `fallback=macos-material-backend-pending` and a hint, never a fake material.
+- The platform contract is in place for a future backend; reduced transparency and accessibility checks remain false/untested until it lands.
 
 ### Linux (Wayland/X11)
 
-- There is **no portable Wayland protocol for window blur**. Blur/acrylic is compositor-specific:
-  - KDE Plasma/KWin: blur effect + window rules; KWin blur protocol/effects for Wayland windows.
-  - wlroots-based compositors (Sway, Hyprland, niri, river...): compositor blur support varies; Hyprland/niri expose blur settings/rules for windows; wlroots scene blur tiers/protocols evolve.
-  - GNOME Shell/Mutter: no general per-window blur protocol (extensions may exist); transparent windows work, blur usually does not.
-  - X11 compositors: picom/KWin/compton effects can blur behind ARGB windows (`_NET_WM_WINDOW_OPACITY`, ARGB visual).
-- Corvnox requests a transparent surface and exposes config hints; it does **not** edit compositor config or inject rules automatically. Settings UI shows "blur not supported by compositor" with instructions and falls back to transparent/solid.
-- X11 ARGB visual vs Wayland alpha buffers differ; rounded corners require compositor support or shader clipping; tearing/blur artifacts at resize/scale must be tested.
+- Wayland has no portable per-window blur protocol; real blur is owned by the compositor. Hyprland and KWin are detected as `compositor_blur` and support `blur`/generic blur via their own rules (Corvnox shows the hint and never edits compositor config or injects rules). GNOME/Mutter, Sway and generic Wayland have transparency but **no blur**: the resolver falls back per policy and reports the hint.
+- X11 provides transparency; blur needs an optional compositing manager such as picom or compton (hint shown), which Corvnox does not configure.
+- Reduced transparency has no portable Linux signal through environment variables: Linux always reports `reduced_transparency = false`.
 
-## Per-cell vs window transparency
+## Per-pixel alpha and internal glass
 
-- Window background alpha applies to the terminal **background layer only**; foreground text, cursor, selection and images remain readable.
-- SGR has no alpha; truecolor cells are opaque. `transparent_cells` is not standard; if ever supported, define color-space/premultiplication and test with images/video. Default off.
-- Background images/video (media plane) composite behind cells; contrast guard and optional dim layer keep text legible.
+- Panes are real per-pixel straight-alpha layers: the background layer is translucent while text, cursor and selection stay opaque. Views composite with source-over (`One / OneMinusSrcAlpha`) into a premultiplied RGBA scene; the swapchain prefers `PreMultiplied` (reliable on Wayland/Linux), then `PostMultiplied`, then `Inherit`; only explicit Pre/Post count as transparent, and an opaque surface forces alpha to `1.0`.
+- `ui.window.opacity` clears the background layer; the top-level `opacity` multiplies the final present pass. Both are clamped and forced to `1.0` when the surface is opaque or reduced transparency selects an opaque solid fallback.
+- Corvnox's own glass/acrylic is an internal blur of scene content **only under the chrome** (a chrome-coverage pass blurs the sharp scene and composites chrome over it). It does not blur the desktop, never captures a fake desktop screenshot, and runs only when the resolved material or explicit blur requests it.
+- SGR has no alpha and truecolor cells are opaque, so `transparent_cells` defaults to false and cell backgrounds stay opaque in the current output path.
 
 ## Accessibility, contrast and fallback rules
 
-1. Default `respect_reduced_transparency = true`: when the OS requests reduced transparency, use opaque solid/dim and do not blur.
-2. Never reduce text/cursor contrast below configurable WCAG AA guardrails without explicit user override; offer "opaque panel" for the prompt/cursor region or a dim overlay.
-3. High-contrast themes force opaque backgrounds. Focus borders/selection must not vanish on translucent backgrounds.
-4. If a requested effect is unsupported or fails at runtime, fall back to `solid`/`dim` and log why; never crash or black-screen.
-5. Performance: blur/acrylic is compositor GPU work; pause heavy shaders/animations when occluded; test on integrated GPUs, software compositors, remote sessions.
-6. Tests: capability detection per OS/compositor, reduced-transparency switch live, fallback matrix, screenshots with text/images/cursor over transparent/blurred surfaces, contrast checks.
+1. `respect_reduced_transparency = true` by default: when the platform reports reduced transparency, the resolver uses the configured `fallback` (`solid` or `dim` when transparency is supported) and disables internal glass.
+2. Never reduce text/cursor contrast below configurable WCAG AA guardrails without explicit user override; offer an opaque panel for the prompt/cursor region or a dim overlay.
+3. High-contrast themes force opaque backgrounds; focus borders and selection must not vanish on translucent surfaces.
+4. If a requested effect is unsupported or fails at runtime, fall back to `solid`/`dim`, log the reason and hint, and never crash or black-screen.
+5. Performance: compositor blur is compositor GPU work and internal glass is bounded; pause heavy effects when occluded; test integrated GPUs, software compositors and remote sessions.
+6. Tests: capability detection per OS/compositor, reduced-transparency matrix, fallback/hint reporting, per-pixel alpha and glass composition, contrast checks.
