@@ -30,15 +30,39 @@ corvus/
 
 ## What belongs where
 
-- App lifecycle, sidebar/tabs/splits chrome, theme panel, SSH manager modal,
-  command palette and context menus.
+- App lifecycle, minimalist workspace/terminal-tab/split chrome, theme panel,
+  SSH manager modal, command palette and context menus.
+- Hierarchy: top workspace tabs -> per-workspace terminal tabs -> free split
+  panes; workspaces persist separately from config and survive restart.
 - Corvnox terminal panes: direct `SessionBridge` PTY/tab/split runtime using
   `corvnox-session`, `corvnox-kernel`, `corvnox-input`, `corvnox-render` and
   bounded `corvnox-graphics` stores/layers for Kitty, Sixel and iTerm2 images.
-- Tab widget contract: snapshot metadata (title/accent/cwd/kind/profile/status/
-  attention/progress/pin) plus actions (`select/close/rename/pin/move/detach`).
+- Terminal tab widget contract: snapshot metadata (title/accent/cwd/kind/
+  profile/status/attention/progress/pin) plus actions (`select/close/rename/
+  pin/move/detach`).
 - Separate Corvus config (`$XDG_CONFIG_HOME/corvnox/corvus/config.toml`) and
   state (`$XDG_STATE_HOME/corvnox/corvus/state.toml`).
+
+## UI, themes and interaction
+
+- Hierarchical sidebar: collapsible WORKSPACES tree with chevron, accent dot,
+  terminal/pane counts, attention/progress, active row, nested terminal rows
+  (kind/profile/cwd/status/pin), empty workspace "+ Nueva terminal" row, quick
+  actions, search across workspaces/terminals with auto-expand without losing
+  saved collapse, keyboard tree navigation, inline rename (F2/double-click),
+  resizable width and persisted collapse state.
+- Grouped live theme panel (39 surface/text/border/state tokens): presets
+  Berlin/London/Dracula/Solarized Dark, hover/pressed/focus/drop/attention/
+  progress/disabled states, divider hover/active colors + visual width/radius,
+  solid/gradient backgrounds; WCAG AA contrast tests (text >=4.5:1,
+  indicators >=3:1).
+- Drag and drop: reorder workspaces/tabs, move terminal tabs across workspaces
+  or into split edges keeping the same pane/PTY alive, sidebar folder/SSH/
+  profile drops (SSH opens pending, never auto-connects), OS path drops to
+  sidebar favorite, workspace tab or quoted-paste confirmation, overlay and Esc
+  cancel. Configurable `[shortcuts]` chords with conflict validation, persisted
+  logical window size and platform adapter (XDG/AppData/Application Support,
+  Ctrl/Cmd primary modifier).
 
 ## Contracts and boundaries
 
@@ -66,8 +90,9 @@ corvus/
 
 - `fmt --check`, `clippy --all-targets -- -D warnings`, `cargo test`,
   `cargo build --release`, `corvus --smoke` (`CORVUS_SMOKE_OK`).
-- Unit tests for model/config/state/theme/SSH; integration tests for painted
-  smoke, real PTY input/render, session daemon IPC and fake `ssh`
-  (`CORVNOX_SSH_BIN`).
+- Unit tests for model/config/state/theme/SSH/contrast/platform; integration
+  tests for painted smoke (sidebar/workspace/drop overlay), sidebar tree,
+  drag/drop PTY preservation, real PTY input/render, session daemon IPC and
+  fake `ssh` (`CORVNOX_SSH_BIN`).
 - Security checks: corrupt/hostile/oversized state, symlink rejection, unsafe
   profile names, no secrets in state/logs, confirmations.
