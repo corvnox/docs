@@ -21,26 +21,47 @@ corvus/
 │   ├── theme/                       # Berlin + presets + tokens RGB resueltos
 │   ├── ssh/                         # almacén de perfiles, argv estricto, helper
 │   ├── terminal/                    # spawn, PaneRuntime, render, métricas, graphics, export
-│   ├── ui/                          # paleta, fuentes, hit map, modelo y pintado
-│   ├── app/                         # estado, acciones, input, modales,
-│   │                                # persistencia, smoke, constructor de modelo
+│   ├── ui/                          # paleta, fuentes, hit map, overlays, pintado
+│   ├── app/                         # estado, acciones, input, drag/drop,
+│   │                                # rename inline, modales, persistencia, smoke
 │   └── host/                        # bucle winit + presentador wgpu
 └── tests/                           # smoke de pintado, PTY, daemon IPC, SSH falso
 ```
 
 ## Qué pertenece a cada sitio
 
-- Ciclo de la app, chrome de sidebar/pestañas/splits, panel de temas, modal de
-  gestión SSH, paleta de comandos y menús contextuales.
+- Ciclo de la app, chrome minimalista de workspaces/pestañas de terminal/
+  splits, panel de temas, modal SSH, paleta de comandos y menús contextuales.
+- Jerarquía: pestañas superiores de workspace -> pestañas de terminal por
+  workspace -> paneles con splits libres; los workspaces se persisten aparte de
+  la config y sobreviven al reinicio.
 - Paneles de terminal Corvnox reales: runtime directo con `SessionBridge`
   usando `corvnox-session`, `corvnox-kernel`, `corvnox-input`, `corvnox-render`
   y almacenes/capas acotados de `corvnox-graphics` para imágenes Kitty, Sixel e
   iTerm2.
-- Contrato del widget de pestañas: snapshot (título/acento/cwd/tipo/perfil/
-  estado/atención/progreso/fijado) y acciones (seleccionar/cerrar/renombrar/
-  fijar/mover/detach).
+- Contrato del widget de pestañas de terminal: snapshot (título/acento/cwd/
+  tipo/perfil/estado/atención/progreso/fijado) y acciones (seleccionar/cerrar/
+  renombrar/fijar/mover/detach).
 - Config de Corvus aparte (`$XDG_CONFIG_HOME/corvnox/corvus/config.toml`) y
   estado (`$XDG_STATE_HOME/corvnox/corvus/state.toml`).
+
+## UI, temas e interacción
+
+- Sidebar jerárquico: árbol WORKSPACES plegable con chevron, dot de acento,
+  contadores, atención/progreso, fila activa, terminales anidadas (tipo/perfil/
+  cwd/status/pin), fila "+ Nueva terminal" en vacíos, acciones rápidas,
+  búsqueda con auto-expansión sin perder colapso, teclado, rename inline
+  (F2/doble clic), ancho redimensionable y colapso persistido.
+- Panel de temas agrupado en vivo (39 tokens): presets Berlin/London/Dracula/
+  Solarized Dark, estados hover/pressed/focus/drop/atención/progreso/disabled,
+  colores hover/active y ancho/radio del divisor, fondo sólido/degradado;
+  tests de contraste WCAG AA (texto >=4.5:1, indicadores >=3:1).
+- Drag & drop: reordenar workspaces/tabs, mover tabs entre workspaces o a
+  bordes de split conservando panel/PTY viva, carpetas/SSH/perfiles del sidebar
+  (SSH pendiente, nunca autoconocta), rutas del SO a favoritos/workspace/terminal
+  con confirmación de pegado citado, overlay y cancelación con Esc.
+  `[shortcuts]` configurable con validación de conflictos, tamaño lógico de
+  ventana persistido y adaptador de plataforma (rutas por SO, Ctrl/Cmd).
 
 ## Contratos y límites
 
@@ -71,8 +92,9 @@ corvus/
 
 - `fmt --check`, `clippy --all-targets -- -D warnings`, `cargo test`,
   `cargo build --release`, `corvus --smoke` (`CORVUS_SMOKE_OK`).
-- Tests unitarios de modelo/config/estado/tema/SSH; integración de smoke
-  pintado, PTY real con input/render, IPC del daemon de sesión y SSH falso
-  (`CORVNOX_SSH_BIN`).
+- Tests unitarios de modelo/config/estado/tema/SSH/contraste/plataforma;
+  integración de smoke pintado (sidebar/workspace/overlay de drop), árbol del
+  sidebar, drag/drop conservando PTY, PTY real con input/render, IPC del daemon
+  de sesión y SSH falso (`CORVNOX_SSH_BIN`).
 - Seguridad: estado corrupto/hostil/sobredimensionado, rechazo de symlinks,
   nombres de perfil inseguros, sin secretos en estado/logs, confirmaciones.
