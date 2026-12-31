@@ -41,3 +41,12 @@ Los importadores validan tamaños/tipos, mapean tokens faltantes desde defaults,
 5. El sistema de temas vive en `corvnox-config` (modelo, import/export, validación); `corvnox-render` resuelve tokens; las apps nunca parsean archivos de tema directamente.
 6. El hot reload es atómico; un tema inválido conserva el último tema bueno y muestra error con ruta/línea.
 7. Tests: fixtures de import/export por formato, roundtrip, chequeos de contraste, tokens faltantes/extra, archivos malformados, override/reset OSC en runtime, captura de UI/test-card en light/dark/high-contrast.
+
+## Superficie de temas de la app Corvus
+
+Corvus expone 39 tokens de chrome validados y 6 presets (Berlin, London,
+Dracula, Solarized Dark, Nord, Paper) en su panel de temas en vivo: mockup de
+preview, contraste WCAG inline, swatches, grupos colapsables, controles
+numéricos de opacidad/radio/divisor, importar/exportar TOML acotado (16 KiB,
+atómico 0600), guardar/revertir/reset, acentos por workspace (`#rrggbb`) y
+estados opacos con `theme.high_contrast`.
